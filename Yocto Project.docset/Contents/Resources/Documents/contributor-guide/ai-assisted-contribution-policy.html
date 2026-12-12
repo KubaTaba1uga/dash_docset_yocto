@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+
+<html class="writer-html5" data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>5 AI-Assisted Contribution Policy — The Yocto Project ® 6.1-tip documentation</title>
+<link href="../_static/pygments.css?v=b86133f3" rel="stylesheet" type="text/css"/>
+<link href="../_static/css/theme.css?v=9edc463e" rel="stylesheet" type="text/css"/>
+<link href="../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme_overrides.css?v=92e8c2f6" rel="stylesheet" type="text/css"/>
+<link href="../_static/favicon.ico" rel="shortcut icon"/>
+<script src="../_static/jquery.js?v=5d32c60e"></script>
+<script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../_static/documentation_options.js?v=e97a7e84"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=a56c686a"></script>
+<script src="../_static/switchers.js?v=155a7e33"></script>
+<script src="../_static/js/theme.js"></script>
+<link href="../genindex.html" rel="index" title="Index"/>
+<link href="../search.html" rel="search" title="Search"/>
+<link href="../ref-manual/index.html" rel="next" title="Yocto Project Reference Manual"/>
+<link href="submit-changes.html" rel="prev" title="4 Contributing Changes to a Component"/>
+</head>
+<body class="wy-body-for-nav">
+<div id="outdated-warning" style="text-align: center; background-color: #FFBABA; color: #6A0E0E;">
+</div>
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../index.html">
+            The Yocto Project ®
+              <img alt="Logo" class="logo" src="../_static/YoctoProject_Logo_RGB.jpg"/>
+</a>
+<div role="search">
+<form action="../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" type="text"/>
+<input name="check_keywords" type="hidden" value="yes"/>
+<input name="area" type="hidden" value="default"/>
+</form>
+</div>
+</div><div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<p class="caption" role="heading"><span class="caption-text">Introduction and Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../brief-yoctoprojectqs/index.html">Quick Build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../what-i-wish-id-known.html">What I wish I’d known about Yocto Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transitioning-to-a-custom-environment.html">Transitioning to a custom environment for systems development</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview-manual/index.html">Overview and Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Contributor Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="identify-component.html">1 Identifying the component</a></li>
+<li class="toctree-l2"><a class="reference internal" href="report-defect.html">2 Reporting a Defect Against the Yocto Project and OpenEmbedded</a></li>
+<li class="toctree-l2"><a class="reference internal" href="recipe-style-guide.html">3 Recipe Style Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="submit-changes.html">4 Contributing Changes to a Component</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">5 AI-Assisted Contribution Policy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scope">5.1 Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#general-conditions">5.2 General conditions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#human-responsibility">5.3 Human responsibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#signed-off-by-tags">5.4 Signed-off-by tags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#patch-upstreaming">5.5 Patch upstreaming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#transparency">5.6 Transparency</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#in-patches-and-commits">5.6.1 In patches and commits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#in-emails-bug-reports-and-security-reports">5.6.2 In emails, bug reports and security reports</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#fully-automated-contributions">5.7 Fully automated contributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#privacy-and-confidentiality">5.8 Privacy and confidentiality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#enforcement">5.9 Enforcement</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuals</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ref-manual/index.html">Reference Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bsp-manual/index.html">Board Support Package (BSP) Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dev-manual/index.html">Development Tasks Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel-dev/index.html">Linux Kernel Development Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security-manual/index.html">Security Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../profile-manual/index.html">Profile and Tracing Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk-manual/index.html">Application Development and SDKs Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toaster-manual/index.html">Toaster Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../test-manual/index.html">Test Environment Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bitbake.html">BitBake User Manual</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Security Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../security-reference/index.html">Yocto Project Security Reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../migration-guides/index.html">Release Notes and Migration Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Manuals</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html">Supported Release Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html#outdated-release-manuals">Outdated Release Manuals</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Index</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Downloads</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../downloads.html">Documentation Downloads</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Governance and History</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../governance/index.html">Governance and History</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift"><nav aria-label="Mobile navigation menu" class="wy-nav-top">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../index.html">The Yocto Project ®</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content">
+<div aria-label="Page navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li>
+<span class="doctype_switcher_placeholder">single</span>
+<span class="version_switcher_placeholder">6.1-tip</span>
+</li>
+<li> »</li>
+<li><a href="index.html">Yocto Project and OpenEmbedded Contributor Guide</a> »</li>
+<li><span class="section-number">5 </span>AI-Assisted Contribution Policy</li>
+<li class="wy-breadcrumbs-aside">
+<a href="../_sources/contributor-guide/ai-assisted-contribution-policy.rst.txt" rel="nofollow"> View page source</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div itemprop="articleBody">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/AI-Assisted Contribution Policy"></a><section id="ai-assisted-contribution-policy">
+<h1><span class="section-number">5 </span>AI-Assisted Contribution Policy<a class="headerlink" href="#ai-assisted-contribution-policy" title="Link to this heading"></a></h1>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Scope"></a><section id="scope">
+<h2><span class="section-number">5.1 </span>Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h2>
+<p>This policy applies to all contributions to the Yocto Project which
+include non-trivial AI-generated content.</p>
+<p>A <em>contribution</em> is anything you send to the project, including:</p>
+<ul class="simple">
+<li><p>Patches, commit messages and cover letters</p></li>
+<li><p>Review comments, discussions and other mailing list submissions</p></li>
+<li><p>Bug reports and comments in Bugzilla</p></li>
+<li><p>Security reports sent to the Security Team</p></li>
+<li><p>Wiki content</p></li>
+</ul>
+<p><em>AI-generated content</em> is anything produced by a Large Language Model
+(LLM) or other generative AI technology, including output from AI
+assistants, coding agents, etc.</p>
+<p>Trivial or incidental inclusion of AI-generated content is outside the
+scope of this policy - a single line copied from AI-assistant output
+into an otherwise human authored document, or autocompletion of a
+function signature in code that is otherwise hand-written, does not rise
+to the level of significance that we are considering here.</p>
+<p>This policy does not apply to upstream projects whose software we
+package, including patch files copied verbatim from upstream. It does
+however apply to patches against upstream software which you modify,
+develop or generate as a contributor to the Yocto Project.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/General conditions"></a><section id="general-conditions">
+<h2><span class="section-number">5.2 </span>General conditions<a class="headerlink" href="#general-conditions" title="Link to this heading"></a></h2>
+<p><strong>AI-generated contributions to the Yocto Project must comply with the</strong>
+<a class="reference external" href="https://www.linuxfoundation.org/legal/generative-ai">Linux Foundation Generative AI Policy</a>. In particular,</p>
+<blockquote>
+<div><p>Code or other content generated in whole or in part using AI tools can
+be contributed to Linux Foundation projects. However, there are some
+unique considerations related to AI generated content that developers
+should factor into their contributions.</p>
+<ol class="arabic simple">
+<li><p>Contributors should ensure that the terms and conditions of the
+generative AI tool do not place any contractual restrictions on how
+the tool’s output can be used that are inconsistent with the
+project’s open source software license, the project’s intellectual
+property policies, or the Open Source Definition.</p></li>
+<li><p>If any pre-existing copyrighted materials (including pre-existing
+open source code) authored or owned by third parties are included in
+the AI tool’s output, prior to contributing such output to the
+project, the Contributor should confirm that they have have
+permission from the third party owners-such as the form of an open
+source license or public domain declaration that complies with the
+project’s licensing policies-to use and modify such pre-existing
+materials and contribute them to the project. Additionally, the
+contributor should provide notice and attribution of such third party
+rights, along with information about the applicable license terms,
+with their contribution.</p></li>
+</ol>
+</div></blockquote>
+<p><strong>All existing Yocto Project contribution guidelines are expected to be
+followed</strong>, including the <a class="reference external" href="https://www.yoctoproject.org/code-of-conduct">Code of Conduct</a>, the
+<a class="reference internal" href="recipe-style-guide.html"><span class="doc">Recipe Style Guide</span></a> and the documentation on how to
+<a class="reference internal" href="submit-changes.html#implement-and-commit-changes"><span class="std std-ref">Implement and commit changes</span></a>.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Human responsibility"></a><section id="human-responsibility">
+<h2><span class="section-number">5.3 </span>Human responsibility<a class="headerlink" href="#human-responsibility" title="Link to this heading"></a></h2>
+<p>The Yocto Project is a collaborative endeavour and our community is as
+valuable as our code base for the long-term health of the project. At a
+fundamental level, we each need to take responsibility for what we
+contribute to the project. For example, this includes ensuring that our
+contributions follow the project’s Code of Conduct. It also includes
+being respectful of the finite bandwidth that we all have for reading,
+reviewing and responding to contributions.</p>
+<p><strong>Patch authors take responsibility for the code they submit to the
+project</strong> - we expect them to understand and be able to explain the
+proposed changes, to be able to engage with review comments and to be
+able to revise and follow up contributions. Similarly, reviewers must be
+able to participate in discussion about their comments.</p>
+<p>For bug reports, including security vulnerability reports, contributors
+must be able to substantiate their findings beyond simply taking
+AI-generated output at its word.</p>
+<p><strong>Do not act as a simple proxy between your AI-agent and the Yocto
+Project community</strong>. When engaging with the community you need to do
+more than just copy questions you are asked into an AI-agent chat and
+send us the output. If you are using an AI-agent to assist you then
+read, understand and validate its output and send only relevant
+information rather than complete unedited agent responses.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Signed-off-by tags"></a><section id="signed-off-by-tags">
+<h2><span class="section-number">5.4 </span>Signed-off-by tags<a class="headerlink" href="#signed-off-by-tags" title="Link to this heading"></a></h2>
+<p><strong>The Signed-off-by tag must never be added by an AI-agent.</strong> In
+commit messages and patches, this tag indicates acceptance of the
+Developer Certificate of Origin - it confirms your right to submit the
+contribution under the appropriate open source license. It is your
+responsibility to add this tag, either manually or via Git
+configuration, when sending patches.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Patch upstreaming"></a><section id="patch-upstreaming">
+<h2><span class="section-number">5.5 </span>Patch upstreaming<a class="headerlink" href="#patch-upstreaming" title="Link to this heading"></a></h2>
+<p><strong>Patches against upstream software components must comply with any
+relevant AI-assisted contribution policies of the upstream project</strong>.
+This enables patches to be submitted upstream and helps us to maintain
+good relationships with upstream projects.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Transparency"></a><section id="transparency">
+<h2><span class="section-number">5.6 </span>Transparency<a class="headerlink" href="#transparency" title="Link to this heading"></a></h2>
+<p><strong>Contributors need to disclose where they have used AI-generated output
+in their submissions to the project</strong>. As stated above, incidental or
+trivial use of AI-generated output within an otherwise human authored
+submission doesn’t require disclosure - but if in doubt, err on the side
+of disclosing the use of AI tools.</p>
+<p>The use of generative AI and LLMs in software development is a rapidly
+evolving field. Many questions around this technology are not yet
+settled, including the copyright status of AI-generated content and the
+biases or inclinations of these tools. Within the Yocto Project we need
+to be able to determine which contributions include non-trivial
+AI-generated content and which do not. Experience shows LLM patches have
+different review requirements to human ones. We also need to be able to
+evaluate the impact of AI-generated submissions on the project over
+time.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/In patches and commits"></a><section id="in-patches-and-commits">
+<h3><span class="section-number">5.6.1 </span>In patches and commits<a class="headerlink" href="#in-patches-and-commits" title="Link to this heading"></a></h3>
+<p><strong>Where AI-generated code is contributed to the project, commit messages
+must include the</strong> <code class="docutils literal notranslate"><span class="pre">AI-Generated</span></code> <strong>tag identifying the AI tool or
+framework and the specific AI model used</strong>. We encourage contributors to
+be as specific as they can be. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">AI</span><span class="o">-</span><span class="n">Generated</span><span class="p">:</span> <span class="n">Claude</span> <span class="n">Code</span><span class="p">,</span> <span class="n">Opus</span> <span class="mf">5.0</span>
+</pre></div>
+</div>
+<p>Or:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">AI</span><span class="o">-</span><span class="n">Generated</span><span class="p">:</span> <span class="n">Copilot</span><span class="p">,</span> <span class="n">GPT</span><span class="o">-</span><span class="mf">5.5</span>
+</pre></div>
+</div>
+<p>Note that this policy applies where commit messages are AI-generated as
+well as where the code change itself is AI-generated.</p>
+<p>Where a patch is a mix of human authored and AI-generated content, it
+may be helpful to briefly explain which parts are tool generated in
+addition to using the <code class="docutils literal notranslate"><span class="pre">AI-Generated</span></code> tag.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/In emails, bug reports and security reports"></a><section id="in-emails-bug-reports-and-security-reports">
+<h3><span class="section-number">5.6.2 </span>In emails, bug reports and security reports<a class="headerlink" href="#in-emails-bug-reports-and-security-reports" title="Link to this heading"></a></h3>
+<p><strong>Where AI-generated output is used in emails, bug reports or security
+reports, disclosure is also required.</strong> In this case there is not a
+standard or convention to follow, but disclosure must be clear. You may
+wish to use the <code class="docutils literal notranslate"><span class="pre">AI-Generated</span></code> tag, or simply include a sentence to
+say that the contribution is AI-generated.</p>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Fully automated contributions"></a><section id="fully-automated-contributions">
+<h2><span class="section-number">5.7 </span>Fully automated contributions<a class="headerlink" href="#fully-automated-contributions" title="Link to this heading"></a></h2>
+<p><strong>The project will not accept automated contributions which rely
+completely on AI generation without any significant human involvement,
+judgement or review.</strong></p>
+<p>Exceptions to this policy may be considered by the Yocto Project
+Technical Steering Committee (TSC).</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Privacy and confidentiality"></a><section id="privacy-and-confidentiality">
+<h2><span class="section-number">5.8 </span>Privacy and confidentiality<a class="headerlink" href="#privacy-and-confidentiality" title="Link to this heading"></a></h2>
+<p><strong>Avoid sending private or confidential information (including embargoed
+information about security vulnerabilities) as input to AI-assistants
+operated as-a-Service by untrusted third parties.</strong></p>
+<p>Many AI-assistant or agent tools are hosted by a service provider and
+accessed over the internet. Always bear in mind when interacting with
+such an AI-assistant that you are communicating with a third-party
+organisation who may have access to the full history of your
+interactions with the tool.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Enforcement"></a><section id="enforcement">
+<h2><span class="section-number">5.9 </span>Enforcement<a class="headerlink" href="#enforcement" title="Link to this heading"></a></h2>
+<p>Violations of this policy may result in contributions being rejected or
+deleted as appropriate. Repeated violations will be dealt with through
+the project’s <a class="reference external" href="https://www.yoctoproject.org/code-of-conduct">Code of Conduct</a> policy.</p>
+</section>
+</section>
+</div>
+</div>
+<footer>
+<hr/>
+<div role="contentinfo">
+<p> A Linux Foundation Collaborative Project.
+        <br/> All Rights Reserved. Linux Foundation® and Yocto Project® are registered trademarks of the Linux Foundation.
+        <br/>Linux® is a registered trademark of Linus Torvalds.
+        <br/>© Copyright 2010-2026, The Linux Foundation, CC-BY-SA-2.0-UK license
+        <br/>Last updated on Dec 12, 2026 from the <a href="https://git.yoctoproject.org/yocto-docs/">yocto-docs</a> git repository<span class="docs_meta_info_placeholder"></span>.
+    </p>
+</div>
+</footer>
+</div>
+</div>
+</section>
+</div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script>
+</body>
+</html>

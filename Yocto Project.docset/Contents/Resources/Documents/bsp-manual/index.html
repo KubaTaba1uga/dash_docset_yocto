@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+
+<html class="writer-html5" data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yocto Project Board Support Package (BSP) Manual — The Yocto Project ® 6.1-tip documentation</title>
+<link href="../_static/pygments.css?v=b86133f3" rel="stylesheet" type="text/css"/>
+<link href="../_static/css/theme.css?v=9edc463e" rel="stylesheet" type="text/css"/>
+<link href="../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme_overrides.css?v=92e8c2f6" rel="stylesheet" type="text/css"/>
+<link href="../_static/favicon.ico" rel="shortcut icon"/>
+<script src="../_static/jquery.js?v=5d32c60e"></script>
+<script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../_static/documentation_options.js?v=e97a7e84"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=a56c686a"></script>
+<script src="../_static/switchers.js?v=155a7e33"></script>
+<script src="../_static/js/theme.js"></script>
+<link href="../genindex.html" rel="index" title="Index"/>
+<link href="../search.html" rel="search" title="Search"/>
+<link href="bsp.html" rel="next" title="1 Yocto Project Board Support Package (BSP) Manual"/>
+<link href="../ref-manual/resources.html" rel="prev" title="17 Contributions and Additional Information"/>
+</head>
+<body class="wy-body-for-nav">
+<div id="outdated-warning" style="text-align: center; background-color: #FFBABA; color: #6A0E0E;">
+</div>
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../index.html">
+            The Yocto Project ®
+              <img alt="Logo" class="logo" src="../_static/YoctoProject_Logo_RGB.jpg"/>
+</a>
+<div role="search">
+<form action="../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" type="text"/>
+<input name="check_keywords" type="hidden" value="yes"/>
+<input name="area" type="hidden" value="default"/>
+</form>
+</div>
+</div><div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<p class="caption" role="heading"><span class="caption-text">Introduction and Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../brief-yoctoprojectqs/index.html">Quick Build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../what-i-wish-id-known.html">What I wish I’d known about Yocto Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transitioning-to-a-custom-environment.html">Transitioning to a custom environment for systems development</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview-manual/index.html">Overview and Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributor-guide/index.html">Contributor Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuals</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../ref-manual/index.html">Reference Manual</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Board Support Package (BSP) Manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bsp.html">1 Yocto Project Board Support Package (BSP) Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../dev-manual/index.html">Development Tasks Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel-dev/index.html">Linux Kernel Development Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security-manual/index.html">Security Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../profile-manual/index.html">Profile and Tracing Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk-manual/index.html">Application Development and SDKs Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toaster-manual/index.html">Toaster Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../test-manual/index.html">Test Environment Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bitbake.html">BitBake User Manual</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Security Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../security-reference/index.html">Yocto Project Security Reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../migration-guides/index.html">Release Notes and Migration Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Manuals</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html">Supported Release Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html#outdated-release-manuals">Outdated Release Manuals</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Index</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Downloads</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../downloads.html">Documentation Downloads</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Governance and History</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../governance/index.html">Governance and History</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift"><nav aria-label="Mobile navigation menu" class="wy-nav-top">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../index.html">The Yocto Project ®</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content">
+<div aria-label="Page navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li>
+<span class="doctype_switcher_placeholder">single</span>
+<span class="version_switcher_placeholder">6.1-tip</span>
+</li>
+<li> »</li>
+<li>Yocto Project Board Support Package (BSP) Manual</li>
+<li class="wy-breadcrumbs-aside">
+<a href="../_sources/bsp-manual/index.rst.txt" rel="nofollow"> View page source</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div itemprop="articleBody">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Yocto Project Board Support Package (BSP) Manual"></a><section id="yocto-project-board-support-package-bsp-manual">
+<h1>Yocto Project Board Support Package (BSP) Manual<a class="headerlink" href="#yocto-project-board-support-package-bsp-manual" title="Link to this heading"></a></h1>
+<div class="line-block">
+<div class="line"><br/></div>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="bsp.html">1 Yocto Project Board Support Package (BSP) Manual</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bsp.html#bsp-layers">1.1 BSP Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bsp.html#preparing-your-build-host-to-work-with-bsp-layers">1.2 Preparing Your Build Host to Work With BSP Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bsp.html#example-filesystem-layout">1.3 Example Filesystem Layout</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#license-files">1.3.1 License Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#readme-file">1.3.2 README File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#readme-sources-file">1.3.3 README.sources File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#pre-built-user-binaries">1.3.4 Pre-built User Binaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#layer-configuration-file">1.3.5 Layer Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#hardware-configuration-options">1.3.6 Hardware Configuration Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#miscellaneous-bsp-specific-recipe-files">1.3.7 Miscellaneous BSP-Specific Recipe Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#display-support-files">1.3.8 Display Support Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#linux-kernel-configuration">1.3.9 Linux Kernel Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsp.html#developing-a-board-support-package-bsp">1.4 Developing a Board Support Package (BSP)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bsp.html#requirements-and-recommendations-for-released-bsps">1.5 Requirements and Recommendations for Released BSPs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#released-bsp-requirements">1.5.1 Released BSP Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#released-bsp-recommendations">1.5.2 Released BSP Recommendations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bsp.html#customizing-a-recipe-for-a-bsp">1.6 Customizing a Recipe for a BSP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bsp.html#bsp-licensing-considerations">1.7 BSP Licensing Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bsp.html#creating-a-new-bsp-layer-using-the-bitbake-layers-script">1.8 Creating a new BSP Layer Using the <code class="docutils literal notranslate"><span class="pre">bitbake-layers</span></code> Script</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#bsp-layer-configuration-example">1.8.1 BSP Layer Configuration Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#bsp-machine-configuration-example">1.8.2 BSP Machine Configuration Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsp.html#bsp-kernel-recipe-example">1.8.3 BSP Kernel Recipe Example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<hr class="docutils"/>
+<div class="line-block">
+<div class="line">The Yocto Project ®</div>
+<div class="line">&lt;<a class="reference external" href="mailto:docs%40lists.yoctoproject.org">docs<span>@</span>lists<span>.</span>yoctoproject<span>.</span>org</a>&gt;</div>
+</div>
+<p>Permission is granted to copy, distribute and/or modify this document under the
+terms of the <a class="reference external" href="https://creativecommons.org/licenses/by-sa/2.0/uk/">Creative Commons Attribution-Share Alike 2.0 UK: England &amp; Wales</a> as published by Creative
+Commons.</p>
+<p>To report any inaccuracies or problems with this (or any other Yocto Project)
+manual, or to send additions or changes, please send email/patches to the Yocto
+Project documentation mailing list at <code class="docutils literal notranslate"><span class="pre">docs@lists.yoctoproject.org</span></code> or
+log into the <a class="reference external" href="https://libera.chat/">Libera Chat</a> <code class="docutils literal notranslate"><span class="pre">#yocto</span></code> channel.</p>
+</section>
+</div>
+</div>
+<footer>
+<hr/>
+<div role="contentinfo">
+<p> A Linux Foundation Collaborative Project.
+        <br/> All Rights Reserved. Linux Foundation® and Yocto Project® are registered trademarks of the Linux Foundation.
+        <br/>Linux® is a registered trademark of Linus Torvalds.
+        <br/>© Copyright 2010-2026, The Linux Foundation, CC-BY-SA-2.0-UK license
+        <br/>Last updated on Dec 12, 2026 from the <a href="https://git.yoctoproject.org/yocto-docs/">yocto-docs</a> git repository<span class="docs_meta_info_placeholder"></span>.
+    </p>
+</div>
+</footer>
+</div>
+</div>
+</section>
+</div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script>
+</body>
+</html>

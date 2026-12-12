@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+
+<html class="writer-html5" data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Release notes for Yocto-6.0.5 (Wrynose) — The Yocto Project ® 6.1-tip documentation</title>
+<link href="../_static/pygments.css?v=b86133f3" rel="stylesheet" type="text/css"/>
+<link href="../_static/css/theme.css?v=9edc463e" rel="stylesheet" type="text/css"/>
+<link href="../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme_overrides.css?v=92e8c2f6" rel="stylesheet" type="text/css"/>
+<link href="../_static/favicon.ico" rel="shortcut icon"/>
+<script src="../_static/jquery.js?v=5d32c60e"></script>
+<script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../_static/documentation_options.js?v=e97a7e84"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=a56c686a"></script>
+<script src="../_static/switchers.js?v=155a7e33"></script>
+<script src="../_static/js/theme.js"></script>
+<link href="../genindex.html" rel="index" title="Index"/>
+<link href="../search.html" rel="search" title="Search"/>
+<link href="release-5.3.html" rel="next" title="Release 5.3 (whinlatter)"/>
+<link href="release-notes-6.0.4.html" rel="prev" title="Release notes for Yocto-6.0.4 (Wrynose)"/>
+</head>
+<body class="wy-body-for-nav">
+<div id="outdated-warning" style="text-align: center; background-color: #FFBABA; color: #6A0E0E;">
+</div>
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../index.html">
+            The Yocto Project ®
+              <img alt="Logo" class="logo" src="../_static/YoctoProject_Logo_RGB.jpg"/>
+</a>
+<div role="search">
+<form action="../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" type="text"/>
+<input name="check_keywords" type="hidden" value="yes"/>
+<input name="area" type="hidden" value="default"/>
+</form>
+</div>
+</div><div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<p class="caption" role="heading"><span class="caption-text">Introduction and Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../brief-yoctoprojectqs/index.html">Quick Build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../what-i-wish-id-known.html">What I wish I’d known about Yocto Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transitioning-to-a-custom-environment.html">Transitioning to a custom environment for systems development</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview-manual/index.html">Overview and Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributor-guide/index.html">Contributor Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuals</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ref-manual/index.html">Reference Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bsp-manual/index.html">Board Support Package (BSP) Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dev-manual/index.html">Development Tasks Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel-dev/index.html">Linux Kernel Development Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security-manual/index.html">Security Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../profile-manual/index.html">Profile and Tracing Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk-manual/index.html">Application Development and SDKs Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toaster-manual/index.html">Toaster Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../test-manual/index.html">Test Environment Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bitbake.html">BitBake User Manual</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Security Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../security-reference/index.html">Yocto Project Security Reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Information</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Release Notes and Migration Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="migration-general.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-6.1.html">Release 6.1 (blacksail)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="release-6.0.html">Release 6.0 (wrynose)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.0.html">Release notes for 6.0 (wrynose)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration-6.0.html">Migration notes for 6.0 (wrynose)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.0.1.html">Release notes for Yocto-6.0.1 (Wrynose)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.0.2.html">Release notes for Yocto-6.0.2 (Wrynose)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.0.3.html">Release notes for Yocto-6.0.3 (Wrynose)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.0.4.html">Release notes for Yocto-6.0.4 (Wrynose)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.0.4.html#bitbake">bitbake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.0.4.html#oecore">oecore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.0.4.html#meta-yocto">meta-yocto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.0.4.html#yocto-docs">yocto-docs</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Release notes for Yocto-6.0.5 (Wrynose)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#security-fixes-in-yocto-6-0-5">Security Fixes in Yocto-6.0.5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fixes-in-yocto-6-0-5">Fixes in Yocto-6.0.5</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#bitbake">bitbake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#oecore">oecore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#meta-yocto">meta-yocto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#yocto-docs">yocto-docs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#known-issues-in-yocto-6-0-5">Known Issues in Yocto-6.0.5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#contributors-to-yocto-6-0-5">Contributors to Yocto-6.0.5</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repositories-downloads-for-yocto-6-0-5">Repositories / Downloads for Yocto-6.0.5</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="release-5.3.html">Release 5.3 (whinlatter)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-5.2.html">Release 5.2 (walnascar)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-5.1.html">Release 5.1 (styhead)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-5.0.html">Release 5.0 (scarthgap)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-4.3.html">Release 4.3 (nanbield)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-4.2.html">Release 4.2 (mickledore)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-4.1.html">Release 4.1 (langdale)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-4.0.html">Release 4.0 (kirkstone)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-3.4.html">Release 3.4 (honister)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-3.3.html">Release 3.3 (hardknott)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-3.2.html">Release 3.2 (gatesgarth)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-3.1.html">Release 3.1 (dunfell)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-3.0.html">Release 3.0 (zeus)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.7.html">Release 2.7 (warrior)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.6.html">Release 2.6 (thud)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.5.html">Release 2.5 (sumo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.4.html">Release 2.4 (rocko)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.3.html">Release 2.3 (pyro)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.2.html">Release 2.2 (morty)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.1.html">Release 2.1 (krogoth)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.0.html">Release 2.0 (jethro)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.8.html">Release 1.8 (fido)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.7.html">Release 1.7 (dizzy)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.6.html">Release 1.6 (daisy)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.5.html">Release 1.5 (dora)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.4.html">Release 1.4 (dylan)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.3.html">Release 1.3 (danny)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Manuals</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html">Supported Release Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html#outdated-release-manuals">Outdated Release Manuals</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Index</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Downloads</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../downloads.html">Documentation Downloads</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Governance and History</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../governance/index.html">Governance and History</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift"><nav aria-label="Mobile navigation menu" class="wy-nav-top">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../index.html">The Yocto Project ®</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content">
+<div aria-label="Page navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li>
+<span class="doctype_switcher_placeholder">single</span>
+<span class="version_switcher_placeholder">6.1-tip</span>
+</li>
+<li> »</li>
+<li><a href="index.html">Release Information</a> »</li>
+<li><a href="release-6.0.html">Release 6.0 (wrynose)</a> »</li>
+<li>Release notes for Yocto-6.0.5 (Wrynose)</li>
+<li class="wy-breadcrumbs-aside">
+<a href="../_sources/migration-guides/release-notes-6.0.5.rst.txt" rel="nofollow"> View page source</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div itemprop="articleBody">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Release notes for Yocto-6.0.5 (Wrynose)"></a><section id="release-notes-for-yocto-6-0-5-wrynose">
+<h1>Release notes for Yocto-6.0.5 (Wrynose)<a class="headerlink" href="#release-notes-for-yocto-6-0-5-wrynose" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">dropbear</span></code> added follow-up patches for <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2019-6111">CVE-2019-6111</a> now change
+<code class="docutils literal notranslate"><span class="pre">scp</span> <span class="pre">-r</span> <span class="pre">host:dir</span> <span class="pre">&lt;existing</span> <span class="pre">dir&gt;</span></code> to errors instead of doing something that could be exploited.</p>
+<p><code class="docutils literal notranslate"><span class="pre">python3-urllib3</span></code> patches for <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97687">CVE-2026-97687</a> may throw a new warning in a configuration that
+will be unsupported in future release. User code will keep working but change might be needed to
+avoid the warning.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rsync</span></code> has been updated to 3.5.1 to fix CVEs for which were too difficult to patch.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Security Fixes in Yocto-6.0.5"></a><section id="security-fixes-in-yocto-6-0-5">
+<h2>Security Fixes in Yocto-6.0.5<a class="headerlink" href="#security-fixes-in-yocto-6-0-5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>alsa-lib: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-90781">CVE-2026-90781</a></p></li>
+<li><p>bind: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19033">CVE-2026-19033</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19630">CVE-2026-19630</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19662">CVE-2026-19662</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19666">CVE-2026-19666</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19667">CVE-2026-19667</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19668">CVE-2026-19668</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19941">CVE-2026-19941</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-75029">CVE-2026-75029</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-76163">CVE-2026-76163</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-77119">CVE-2026-77119</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-77692">CVE-2026-77692</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78301">CVE-2026-78301</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-80274">CVE-2026-80274</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-81563">CVE-2026-81563</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-81736">CVE-2026-81736</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94300">CVE-2026-94300</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-96888">CVE-2026-96888</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97313">CVE-2026-97313</a></p></li>
+<li><p>bluez5: fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19774">CVE-2026-19774</a></p></li>
+<li><p>boost: patch <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34399">CVE-2023-34399</a></p></li>
+<li><p>curl: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-18924">CVE-2026-18924</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-80230">CVE-2026-80230</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-82208">CVE-2026-82208</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-86409">CVE-2026-86409</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-87864">CVE-2026-87864</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-92388">CVE-2026-92388</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-92389">CVE-2026-92389</a></p></li>
+<li><p>curl: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19931">CVE-2026-19931</a> if krb5 negotiate-auth not enabled</p></li>
+<li><p>dropbear: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2019-6111">CVE-2019-6111</a> (follow-up fixes)</p></li>
+<li><p>dropbear: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-35385">CVE-2026-35385</a></p></li>
+<li><p>expat: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-66046">CVE-2026-66046</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-76641">CVE-2026-76641</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-76956">CVE-2026-76956</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-76957">CVE-2026-76957</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-77214">CVE-2026-77214</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-93990">CVE-2026-93990</a> and
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-102633">CVE-2026-102633</a></p></li>
+<li><p>ffmpeg: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-66036">CVE-2026-66036</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-66041">CVE-2026-66041</a></p></li>
+<li><p>gcc: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-102010">CVE-2026-102010</a></p></li>
+<li><p>glib-2.0: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-16118">CVE-2026-16118</a></p></li>
+<li><p>glibc: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2011-0536">CVE-2011-0536</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2025-0577">CVE-2025-0577</a></p></li>
+<li><p>glibc: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-86805">CVE-2026-86805</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-95818">CVE-2026-95818</a></p></li>
+<li><p>gnupg: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-105712">CVE-2026-105712</a></p></li>
+<li><p>gnutls: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-5260">CVE-2026-5260</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-42012">CVE-2026-42012</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-42013">CVE-2026-42013</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-42014">CVE-2026-42014</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-42015">CVE-2026-42015</a></p></li>
+<li><p>gnutls: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2023-0361">CVE-2023-0361</a></p></li>
+<li><p>go: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-56857">CVE-2026-56857</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-56866">CVE-2026-56866</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78659">CVE-2026-78659</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78660">CVE-2026-78660</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78663">CVE-2026-78663</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78667">CVE-2026-78667</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78669">CVE-2026-78669</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94439">CVE-2026-94439</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94440">CVE-2026-94440</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94444">CVE-2026-94444</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94447">CVE-2026-94447</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94448">CVE-2026-94448</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97030">CVE-2026-97030</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97031">CVE-2026-97031</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97032">CVE-2026-97032</a>
+and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-111943">CVE-2026-111943</a></p></li>
+<li><p>graphene: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-81281">CVE-2026-81281</a></p></li>
+<li><p>libarchive: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-15028">CVE-2026-15028</a></p></li>
+<li><p>libarchive: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-4424">CVE-2026-4424</a></p></li>
+<li><p>libgcrypt: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-41989">CVE-2026-41989</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-41990">CVE-2026-41990</a></p></li>
+<li><p>libpcre2: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-86145">CVE-2026-86145</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-89156">CVE-2026-89156</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-89157">CVE-2026-89157</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-89158">CVE-2026-89158</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-89160">CVE-2026-89160</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-89161">CVE-2026-89161</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-89162">CVE-2026-89162</a>
+and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-103111">CVE-2026-103111</a></p></li>
+<li><p>libpng: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-33416">CVE-2026-33416</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-34757">CVE-2026-34757</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-46675">CVE-2026-46675</a></p></li>
+<li><p>libsolv: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-48863">CVE-2026-48863</a></p></li>
+<li><p>nasm: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-6067">CVE-2026-6067</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-6068">CVE-2026-6068</a></p></li>
+<li><p>nfs-utils: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2025-12801">CVE-2025-12801</a></p></li>
+<li><p>openssh: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-73281">CVE-2026-73281</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-73282">CVE-2026-73282</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-73283">CVE-2026-73283</a> and
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-123158">CVE-2026-123158</a></p></li>
+<li><p>openssh: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-55654">CVE-2026-55654</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-55655">CVE-2026-55655</a></p></li>
+<li><p>openssl: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2015-3216">CVE-2015-3216</a></p></li>
+<li><p>openssl: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-35189">CVE-2026-35189</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-35191">CVE-2026-35191</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-42772">CVE-2026-42772</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-54872">CVE-2026-54872</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-54873">CVE-2026-54873</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-54875">CVE-2026-54875</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-72897">CVE-2026-72897</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-75804">CVE-2026-75804</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-75805">CVE-2026-75805</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-75806">CVE-2026-75806</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-77696">CVE-2026-77696</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-84782">CVE-2026-84782</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-84784">CVE-2026-84784</a></p></li>
+<li><p>ovmf: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2017-5731">CVE-2017-5731</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2019-14584">CVE-2019-14584</a></p></li>
+<li><p>perl: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-8376">CVE-2026-8376</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-13221">CVE-2026-13221</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-42496">CVE-2026-42496</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-57432">CVE-2026-57432</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-57433">CVE-2026-57433</a></p></li>
+<li><p>popt: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-18739">CVE-2026-18739</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-18743">CVE-2026-18743</a></p></li>
+<li><p>ppp: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2020-15704">CVE-2020-15704</a></p></li>
+<li><p>pulseaudio: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2020-15710">CVE-2020-15710</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2020-16123">CVE-2020-16123</a></p></li>
+<li><p>python3-cryptography: fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-69247">CVE-2026-69247</a></p></li>
+<li><p>python3-urllib3: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-44432">CVE-2026-44432</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97687">CVE-2026-97687</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97688">CVE-2026-97688</a> and
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97689">CVE-2026-97689</a></p></li>
+<li><p>python3: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-114583">CVE-2026-114583</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-115557">CVE-2026-115557</a></p></li>
+<li><p>rsync: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53783">CVE-2026-53783</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53784">CVE-2026-53784</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53785">CVE-2026-53785</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53786">CVE-2026-53786</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53788">CVE-2026-53788</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53789">CVE-2026-53789</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53790">CVE-2026-53790</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53791">CVE-2026-53791</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53792">CVE-2026-53792</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53793">CVE-2026-53793</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53794">CVE-2026-53794</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53795">CVE-2026-53795</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53796">CVE-2026-53796</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53797">CVE-2026-53797</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53798">CVE-2026-53798</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53799">CVE-2026-53799</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53800">CVE-2026-53800</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53801">CVE-2026-53801</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53802">CVE-2026-53802</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-53803">CVE-2026-53803</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70452">CVE-2026-70452</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70453">CVE-2026-70453</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70454">CVE-2026-70454</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70455">CVE-2026-70455</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70456">CVE-2026-70456</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70457">CVE-2026-70457</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70458">CVE-2026-70458</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70459">CVE-2026-70459</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70460">CVE-2026-70460</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70461">CVE-2026-70461</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70462">CVE-2026-70462</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70463">CVE-2026-70463</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-70464">CVE-2026-70464</a></p></li>
+<li><p>u-boot: fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-29009">CVE-2026-29009</a></p></li>
+<li><p>util-linux(-uuid): Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-76642">CVE-2026-76642</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78408">CVE-2026-78408</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78410">CVE-2026-78410</a></p></li>
+<li><p>vim: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-51400">CVE-2026-51400</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-51401">CVE-2026-51401</a></p></li>
+<li><p>wget: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-15146">CVE-2026-15146</a></p></li>
+<li><p>xserver-xorg: Ignore <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-55999">CVE-2026-55999</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-56000">CVE-2026-56000</a></p></li>
+<li><p>xz: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-34743">CVE-2026-34743</a></p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Fixes in Yocto-6.0.5"></a><section id="fixes-in-yocto-6-0-5">
+<h2>Fixes in Yocto-6.0.5<a class="headerlink" href="#fixes-in-yocto-6-0-5" title="Link to this heading"></a></h2>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/bitbake"></a><section id="bitbake">
+<h1>bitbake<a class="headerlink" href="#bitbake" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>ast: Make PyLibNode support submodules in BBIMPORTS</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/oecore"></a><section id="oecore">
+<h1>oecore<a class="headerlink" href="#oecore" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>barebox: inherit upstream-stable-release-point</p></li>
+<li><p>barebox: upgrade to 2026.04.2</p></li>
+<li><p>bind: upgrade to 9.20.30</p></li>
+<li><p>bluez5: Abort continuing response on fragmented CT replies</p></li>
+<li><p>bluez5: Fix ABORT response being discarded</p></li>
+<li><p>bluez5: Fix error handling for AVDTP_OPEN cmd</p></li>
+<li><p>bluez5: Fix GET_CONFIGURATION cmd</p></li>
+<li><p>bluez5: Fix u128_to_string skipping data[4]</p></li>
+<li><p>bluez5: Return correct error when SEP is inuse</p></li>
+<li><p>build-appliance-image: Update to wrynose head revisions</p></li>
+<li><p>ca-certificates: Disable compromised CA certificates</p></li>
+<li><p>devtool: standard: fix update-recipe/finish –initial-rev override</p></li>
+<li><p>glib-2.0: upgrade to 2.88.4</p></li>
+<li><p>glibc: stable 2.43 branch updates to 562cd7badd</p></li>
+<li><p>go: upgrade to 1.26.10</p></li>
+<li><p>groff: build less in groff-native</p></li>
+<li><p>gstreamer1.0-plugins-bad: use gtk+3 dependency name</p></li>
+<li><p>gstreamer: skip test_queue:test_leaky_downstream test as it’s flakey</p></li>
+<li><p>kernel-fit-image: add FIT_LOADABLE_* variables to do_compile vardeps</p></li>
+<li><p>kernel-fit-image: reference the boot script as “script”</p></li>
+<li><p>libaio: update <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a></p></li>
+<li><p>libgcrypt: upgrade to 1.12.4</p></li>
+<li><p>libpcre2: update to release branch hash c084f99ae0</p></li>
+<li><p>libpng: upgrade to 1.6.59</p></li>
+<li><p>linux-yocto/6.18: aufs: refresh to upstream aufs6.18</p></li>
+<li><p>linux-yocto/6.18: update to v6.18.59</p></li>
+<li><p>lttng-modules: upgrade to 2.14.7</p></li>
+<li><p>lttng-tools: upgrade to 2.14.3</p></li>
+<li><p>lttng-ust: upgrade to 2.14.3</p></li>
+<li><p>oeqa/selftest/devtool: cover update-recipe –initial-rev</p></li>
+<li><p>openssl: upgrade to 3.5.9</p></li>
+<li><p>package: no longer modify paths in save_debugsources_info()</p></li>
+<li><p>perl-cross: add patches for perl-5.42.3</p></li>
+<li><p>perl: upgrade to 5.42.3</p></li>
+<li><p>piglit: fix build with Python 3.14.9</p></li>
+<li><p>populate_sdk_ext: Fix locale error handling in SDK</p></li>
+<li><p>pseudo: upgrade to 1.9.12+git</p></li>
+<li><p>python3-certifi: upgrade to 2026.10.19</p></li>
+<li><p>python3-click: depend on python3-shell for shlex</p></li>
+<li><p>python3-pip: patch the vendored python3-certifi</p></li>
+<li><p>python3-pyelftools: add missing runtime dependencies</p></li>
+<li><p>python3: skip test.test_readline.TestHistoryManipulation on musl</p></li>
+<li><p>python3: upgrade to 3.14.10</p></li>
+<li><p>qemuriscv.inc: default to fw_dynamic.elf as QEMU BIOS</p></li>
+<li><p>recipe_sanity: Drop rename overwrite detection</p></li>
+<li><p>rsync: upgrade to 3.5.1</p></li>
+<li><p>scripts/install-buildtools: Update to 6.0.4</p></li>
+<li><p>spdx30_tasks: Fix duplicated revision in Git PURLs</p></li>
+<li><p>spdx_common: In get_patched_src() ensure kernel dir name to be ${BP}</p></li>
+<li><p>spdx_common: modify <a class="reference internal" href="../ref-manual/variables.html#term-UNPACKDIR"><span class="xref std std-term">UNPACKDIR</span></a> instead of <a class="reference internal" href="../ref-manual/variables.html#term-WORKDIR"><span class="xref std std-term">WORKDIR</span></a> in get_patched_src()</p></li>
+<li><p>spdx_common: simplify get_patched_src() implementation</p></li>
+<li><p>systemd: add iproute2-devlink runtime dependency to udev</p></li>
+<li><p>systemd: fix mDNS hostname changes</p></li>
+<li><p>tzcode/tzdata: fix upstream version check</p></li>
+<li><p>tzdata/tzcode-native: upgrade to 2026e</p></li>
+<li><p>util-linux(-uuid): upgrade to 2.41.6</p></li>
+<li><p>weston: fix VNC backend build with aml 1.0</p></li>
+<li><p>xz: upgrade to 5.8.4</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/meta-yocto"></a><section id="meta-yocto">
+<h1>meta-yocto<a class="headerlink" href="#meta-yocto" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>Fix <a class="reference internal" href="../ref-manual/variables.html#term-LICENSE"><span class="xref std std-term">LICENSE</span></a> file and licensing</p></li>
+<li><p>poky.conf: Bump version for 6.0.5 release</p></li>
+<li><p>yocto-bsps: update to v6.18.59</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/yocto-docs"></a><section id="yocto-docs">
+<h1>yocto-docs<a class="headerlink" href="#yocto-docs" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>AGENTS.md: add file</p></li>
+<li><p>AGENTS.md: tell the agent about conventions and standards</p></li>
+<li><p>contributor-guide: Adopt new AI-Assisted Contribution Policy</p></li>
+<li><p>dev-manual/devtool: fix non-patch local file handling docs</p></li>
+<li><p>dev-manual: correct directory name for oe-core wic files</p></li>
+<li><p>docs-wide: convert diagrams that use Nimbus Roman to use Nimbus Sans</p></li>
+<li><p>migration-guide: add release notes for 5.0.21 6.0.4</p></li>
+<li><p>ref-manual/release-process.rst: add textual legend</p></li>
+<li><p>ref-manual/svg/releases.svg: update diagram</p></li>
+<li><p>ref-manual: drop “partition” as a wic kickstart command</p></li>
+<li><p>standards.md: recommend Nimbus Sans instead of Nimbus Roman</p></li>
+<li><p>standards.md: update our admonitions encouraged usage</p></li>
+<li><p>theme_overrides.css: rework admonition colors</p></li>
+</ul>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Known Issues in Yocto-6.0.5"></a><section id="known-issues-in-yocto-6-0-5">
+<h2>Known Issues in Yocto-6.0.5<a class="headerlink" href="#known-issues-in-yocto-6-0-5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>N/A</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Contributors to Yocto-6.0.5"></a><section id="contributors-to-yocto-6-0-5">
+<h2>Contributors to Yocto-6.0.5<a class="headerlink" href="#contributors-to-yocto-6-0-5" title="Link to this heading"></a></h2>
+<p>Thanks to the following people who contributed to this release:</p>
+<ul class="simple">
+<li><p>Adarsh Jagadish Kamini</p></li>
+<li><p>Adrian Freihofer</p></li>
+<li><p>Alexander Kanavin</p></li>
+<li><p>Ankur Tyagi</p></li>
+<li><p>Antonin Godard</p></li>
+<li><p>Ashishkumar Parmar</p></li>
+<li><p>Babanpreet Singh</p></li>
+<li><p>Benjamin Robin</p></li>
+<li><p>Bhavesh R Maheshwari</p></li>
+<li><p>Bruce Ashfield</p></li>
+<li><p>Daniel Turull</p></li>
+<li><p>Darsh Kelaiya</p></li>
+<li><p>Deepak Rathore</p></li>
+<li><p>Deepesh Varatharajan</p></li>
+<li><p>Frieder Schrempf</p></li>
+<li><p>Ghanshyam Banait</p></li>
+<li><p>Harish Sadineni</p></li>
+<li><p>Hemanth Kumar M D</p></li>
+<li><p>Hetvi Thakar</p></li>
+<li><p>Jaipaul Cheernam</p></li>
+<li><p>Jakub Szczudlo (Nokia)</p></li>
+<li><p>Jeroen Hofstee</p></li>
+<li><p>Jinwang Li</p></li>
+<li><p>KAZUYOSHI AKIYAMA (秋山 和慶)</p></li>
+<li><p>Kris Gavvala</p></li>
+<li><p>Lee Chee Yang</p></li>
+<li><p>Lucas Stach</p></li>
+<li><p>Paul Barker</p></li>
+<li><p>Peter Kjellerstedt</p></li>
+<li><p>Peter Marko</p></li>
+<li><p>Peter Tatrai</p></li>
+<li><p>Richard Purdie</p></li>
+<li><p>Robert P. J. Day</p></li>
+<li><p>Roopa Kalmath</p></li>
+<li><p>Ross Burton</p></li>
+<li><p>Sergio Prado</p></li>
+<li><p>Shantanu Majumdar</p></li>
+<li><p>Shuai Zhang</p></li>
+<li><p>Theo Gaige (Schneider Electric)</p></li>
+<li><p>Tim Orling</p></li>
+<li><p>Trevor Woerner</p></li>
+<li><p>Vijay Anusuri</p></li>
+<li><p>Yoann Congal</p></li>
+<li><p>Yogita Urade</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Repositories / Downloads for Yocto-6.0.5"></a><section id="repositories-downloads-for-yocto-6-0-5">
+<h2>Repositories / Downloads for Yocto-6.0.5<a class="headerlink" href="#repositories-downloads-for-yocto-6-0-5" title="Link to this heading"></a></h2>
+<p>yocto-docs</p>
+<ul>
+<li><p>Repository Location: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/yocto-docs">https://git.yoctoproject.org/yocto-docs</a></p></li>
+<li><p>Branch: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/yocto-docs/log/?h=wrynose">wrynose</a></p></li>
+<li><p>Tag:  <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/yocto-docs/log/?h=yocto-6.0.5">yocto-6.0.5</a></p></li>
+<li><p>Git Revision: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/yocto-docs/commit/?id=a361ccfc75eb853805e5acd4ab32b439f6d0af06">a361ccfc75eb853805e5acd4ab32b439f6d0af06</a></p></li>
+<li><p>Release Artefact: yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06</p></li>
+<li><p>sha: b2eba6096fc161a3d3c949c83c5401770a9917ccc440504dea6cfe3428c45562</p></li>
+<li><p>Download Locations:</p>
+<p><a class="reference external" href="https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06.tar.bz2">https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06.tar.bz2</a></p>
+<p><a class="reference external" href="https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06.tar.bz2">https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/yocto-docs-a361ccfc75eb853805e5acd4ab32b439f6d0af06.tar.bz2</a></p>
+</li>
+</ul>
+<p>openembedded-core</p>
+<ul>
+<li><p>Repository Location: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/openembedded-core">https://git.openembedded.org/openembedded-core</a></p></li>
+<li><p>Branch: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/openembedded-core/log/?h=wrynose">wrynose</a></p></li>
+<li><p>Tag:  <a class="extlink-oe_git reference external" href="https://git.openembedded.org/openembedded-core/log/?h=yocto-6.0.5">yocto-6.0.5</a></p></li>
+<li><p>Git Revision: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/openembedded-core/commit/?id=16a03ed6c2db2fa1d7edac4f288a74958a00eb9f">16a03ed6c2db2fa1d7edac4f288a74958a00eb9f</a></p></li>
+<li><p>Release Artefact: oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f</p></li>
+<li><p>sha: da6ec2519f24a9569542e53683d8ef8ea322d397b307828fd95d6cbff395b738</p></li>
+<li><p>Download Locations:</p>
+<p><a class="reference external" href="https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f.tar.bz2">https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f.tar.bz2</a></p>
+<p><a class="reference external" href="https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f.tar.bz2">https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/oecore-16a03ed6c2db2fa1d7edac4f288a74958a00eb9f.tar.bz2</a></p>
+</li>
+</ul>
+<p>meta-yocto</p>
+<ul>
+<li><p>Repository Location: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/meta-yocto">https://git.yoctoproject.org/meta-yocto</a></p></li>
+<li><p>Branch: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/meta-yocto/log/?h=wrynose">wrynose</a></p></li>
+<li><p>Tag:  <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/meta-yocto/log/?h=yocto-6.0.5">yocto-6.0.5</a></p></li>
+<li><p>Git Revision: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/meta-yocto/commit/?id=e941c69844c28fc40c4f149251f7281207525abe">e941c69844c28fc40c4f149251f7281207525abe</a></p></li>
+<li><p>Release Artefact: meta-yocto-e941c69844c28fc40c4f149251f7281207525abe</p></li>
+<li><p>sha: 25d91edab30fbb62adf4d12fc53fdd5752821cebd0d59495f29c3080463bf29b</p></li>
+<li><p>Download Locations:</p>
+<p><a class="reference external" href="https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/meta-yocto-e941c69844c28fc40c4f149251f7281207525abe.tar.bz2">https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/meta-yocto-e941c69844c28fc40c4f149251f7281207525abe.tar.bz2</a></p>
+<p><a class="reference external" href="https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/meta-yocto-e941c69844c28fc40c4f149251f7281207525abe.tar.bz2">https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/meta-yocto-e941c69844c28fc40c4f149251f7281207525abe.tar.bz2</a></p>
+</li>
+</ul>
+<p>bitbake</p>
+<ul>
+<li><p>Repository Location: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/bitbake">https://git.openembedded.org/bitbake</a></p></li>
+<li><p>Branch: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/bitbake/log/?h=2.18">2.18</a></p></li>
+<li><p>Tag:  <a class="extlink-oe_git reference external" href="https://git.openembedded.org/bitbake/log/?h=yocto-6.0.5">yocto-6.0.5</a></p></li>
+<li><p>Git Revision: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/bitbake/commit/?id=6e260eb6ab1631607ea414d9ff8ede1155faa5d9">6e260eb6ab1631607ea414d9ff8ede1155faa5d9</a></p></li>
+<li><p>Release Artefact: bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9</p></li>
+<li><p>sha: 68487a19ca53f4ddca6d84380301ebce19ffc14d2d1cdb63873329f42893f81a</p></li>
+<li><p>Download Locations:</p>
+<p><a class="reference external" href="https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9.tar.bz2">https://downloads.yoctoproject.org/releases/yocto/yocto-6.0.5/bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9.tar.bz2</a></p>
+<p><a class="reference external" href="https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9.tar.bz2">https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.0.5/bitbake-6e260eb6ab1631607ea414d9ff8ede1155faa5d9.tar.bz2</a></p>
+</li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+<footer>
+<hr/>
+<div role="contentinfo">
+<p> A Linux Foundation Collaborative Project.
+        <br/> All Rights Reserved. Linux Foundation® and Yocto Project® are registered trademarks of the Linux Foundation.
+        <br/>Linux® is a registered trademark of Linus Torvalds.
+        <br/>© Copyright 2010-2026, The Linux Foundation, CC-BY-SA-2.0-UK license
+        <br/>Last updated on Dec 12, 2026 from the <a href="https://git.yoctoproject.org/yocto-docs/">yocto-docs</a> git repository<span class="docs_meta_info_placeholder"></span>.
+    </p>
+</div>
+</footer>
+</div>
+</div>
+</section>
+</div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script>
+</body>
+</html>

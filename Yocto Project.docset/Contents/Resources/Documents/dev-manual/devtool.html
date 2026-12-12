@@ -1,0 +1,1850 @@
+
+<!DOCTYPE html>
+
+<html class="writer-html5" data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>20 Using the devtool command-line tool — The Yocto Project ® 6.1-tip documentation</title>
+<link href="../_static/pygments.css?v=b86133f3" rel="stylesheet" type="text/css"/>
+<link href="../_static/css/theme.css?v=9edc463e" rel="stylesheet" type="text/css"/>
+<link href="../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme_overrides.css?v=92e8c2f6" rel="stylesheet" type="text/css"/>
+<link href="../_static/favicon.ico" rel="shortcut icon"/>
+<script src="../_static/jquery.js?v=5d32c60e"></script>
+<script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../_static/documentation_options.js?v=e97a7e84"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=a56c686a"></script>
+<script src="../_static/switchers.js?v=155a7e33"></script>
+<script src="../_static/js/theme.js"></script>
+<link href="../genindex.html" rel="index" title="Index"/>
+<link href="../search.html" rel="search" title="Search"/>
+<link href="x32-psabi.html" rel="next" title="21 Using x32 psABI"/>
+<link href="prebuilt-libraries.html" rel="prev" title="19 Working with Pre-Built Libraries"/>
+</head>
+<body class="wy-body-for-nav">
+<div id="outdated-warning" style="text-align: center; background-color: #FFBABA; color: #6A0E0E;">
+</div>
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../index.html">
+            The Yocto Project ®
+              <img alt="Logo" class="logo" src="../_static/YoctoProject_Logo_RGB.jpg"/>
+</a>
+<div role="search">
+<form action="../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" type="text"/>
+<input name="check_keywords" type="hidden" value="yes"/>
+<input name="area" type="hidden" value="default"/>
+</form>
+</div>
+</div><div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<p class="caption" role="heading"><span class="caption-text">Introduction and Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../brief-yoctoprojectqs/index.html">Quick Build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../what-i-wish-id-known.html">What I wish I’d known about Yocto Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transitioning-to-a-custom-environment.html">Transitioning to a custom environment for systems development</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview-manual/index.html">Overview and Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributor-guide/index.html">Contributor Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuals</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../ref-manual/index.html">Reference Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bsp-manual/index.html">Board Support Package (BSP) Manual</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Development Tasks Manual</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro.html">1 The Yocto Project Development Tasks Manual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="start.html">2 Setting Up to Use the Yocto Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layers.html">3 Understanding and Creating Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="customizing-images.html">4 Customizing Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="new-recipe.html">5 Writing a New Recipe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="new-machine.html">6 Adding a New Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrading-recipes.html">7 Upgrading Recipes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="temporary-source-code.html">8 Finding Temporary Source Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="creating-fragments.html">9 Creating New Configuration Fragments In Your Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poky-manual-setup.html">10 Setting Up the Poky Reference Distro Manually</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quilt.html">11 Using Quilt in Your Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development-shell.html">12 Using a Development Shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-development-shell.html">13 Using a Python Development Shell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="building.html">14 Building</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiconfig.html">15 Building Images for Multiple Targets With Multiconfig</a></li>
+<li class="toctree-l2"><a class="reference internal" href="speeding-up-build.html">16 Speeding Up a Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="limiting-resources.html">17 Limiting the Host Resources Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libraries.html">18 Working With Libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prebuilt-libraries.html">19 Working with Pre-Built Libraries</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">20 Using the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> command-line tool</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#use-devtool-add-to-add-an-application">20.1 Use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> to Add an Application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#use-devtool-modify-to-modify-the-source-of-an-existing-component">20.2 Use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> to Modify the Source of an Existing Component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#devtool-ide-sdk-configures-ides-and-bootstraps-sdks">20.3 <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> configures IDEs and bootstraps SDKs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#modified-mode">20.3.1 Modified mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#shared-sysroots-mode">20.3.2 Shared sysroots mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#combining-modified-and-shared-mode">20.3.3 Combining modified and shared mode</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#use-devtool-upgrade-to-create-a-version-of-the-recipe-that-supports-a-newer-version-of-the-software">20.4 Use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code> to Create a Version of the Recipe that Supports a Newer Version of the Software</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#a-closer-look-at-devtool-add">20.5 A Closer Look at <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#name-and-version">20.5.1 Name and Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dependency-detection-and-mapping">20.5.2 Dependency Detection and Mapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#license-detection">20.5.3 License Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-makefile-only-software">20.5.4 Adding Makefile-Only Software</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-native-tools">20.5.5 Adding Native Tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-node-js-modules">20.5.6 Adding Node.js Modules</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#working-with-recipes">20.6 Working With Recipes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#finding-logs-and-work-files">20.6.1 Finding Logs and Work Files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#setting-configure-arguments">20.6.2 Setting Configure Arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sharing-files-between-recipes">20.6.3 Sharing Files Between Recipes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#packaging">20.6.4 Packaging</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#restoring-the-target-device-to-its-original-state">20.7 Restoring the Target Device to its Original State</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="x32-psabi.html">21 Using x32 psABI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gobject-introspection.html">22 Enabling GObject Introspection Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-toolchain.html">23 Optionally Using an External Toolchain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wic.html">24 Creating Partitioned Images Using Wic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bmaptool.html">25 Flashing Images Using <cite>bmaptool</cite></a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-distribution.html">26 Creating Your Own Distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-template-configuration-directory.html">27 Creating a Custom Template Configuration Directory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="disk-space.html">28 Conserving Disk Space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="packages.html">29 Working with Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="efficiently-fetching-sources.html">30 Efficiently Fetching Source Files During a Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="init-manager.html">31 Selecting an Initialization Manager</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device-manager.html">32 Selecting a Device Manager</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external-scm.html">33 Using an External SCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="build-quality.html">34 Maintaining Build Output Quality with <code class="docutils literal notranslate"><span class="pre">buildhistory</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="debugging.html">35 Debugging Tools and Techniques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="licenses.html">36 Working With Licenses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sbom.html">37 Creating a Software Bill of Materials</a></li>
+<li class="toctree-l2"><a class="reference internal" href="error-reporting-tool.html">38 Using the Error Reporting Tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wayland.html">39 Using Wayland and Weston</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qemu.html">40 Using the Quick EMUlator (QEMU)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bblock.html">41 Locking and Unlocking Recipes Using <code class="docutils literal notranslate"><span class="pre">bblock</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="sstate-mirrors-setup.html">42 Setting up a Shared State Cache Mirror</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hashequivserver.html">43 Setting up a Hash Equivalence Server</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel-dev/index.html">Linux Kernel Development Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security-manual/index.html">Security Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../profile-manual/index.html">Profile and Tracing Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk-manual/index.html">Application Development and SDKs Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toaster-manual/index.html">Toaster Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../test-manual/index.html">Test Environment Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bitbake.html">BitBake User Manual</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Security Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../security-reference/index.html">Yocto Project Security Reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Information</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../migration-guides/index.html">Release Notes and Migration Guides</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Manuals</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html">Supported Release Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html#outdated-release-manuals">Outdated Release Manuals</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Index</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Downloads</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../downloads.html">Documentation Downloads</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Governance and History</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../governance/index.html">Governance and History</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift"><nav aria-label="Mobile navigation menu" class="wy-nav-top">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../index.html">The Yocto Project ®</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content">
+<div aria-label="Page navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li>
+<span class="doctype_switcher_placeholder">single</span>
+<span class="version_switcher_placeholder">6.1-tip</span>
+</li>
+<li> »</li>
+<li><a href="index.html">Yocto Project Development Tasks Manual</a> »</li>
+<li><span class="section-number">20 </span>Using the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> command-line tool</li>
+<li class="wy-breadcrumbs-aside">
+<a href="../_sources/dev-manual/devtool.rst.txt" rel="nofollow"> View page source</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div itemprop="articleBody">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Using the devtool command-line tool"></a><section id="using-the-devtool-command-line-tool">
+<h1><span class="section-number">20 </span>Using the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> command-line tool<a class="headerlink" href="#using-the-devtool-command-line-tool" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span></code> command-line tool provides a number of features that
+help you build, test, and package software. This command is available
+alongside the <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> command. Additionally, the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> command
+is a key part of the <a class="reference internal" href="../ref-manual/terms.html#term-Extensible-Software-Development-Kit-eSDK"><span class="xref std std-term">Extensible Software Development Kit (eSDK)</span></a>.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Use devtool add to Add an Application"></a><section id="use-devtool-add-to-add-an-application">
+<h2><span class="section-number">20.1 </span>Use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> to Add an Application<a class="headerlink" href="#use-devtool-add-to-add-an-application" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command generates a new recipe based on existing
+source code. This command takes advantage of the
+<a class="reference internal" href="../ref-manual/devtool-reference.html#devtool-the-workspace-layer-structure"><span class="std std-ref">The Workspace Layer Structure</span></a>
+layer that many <code class="docutils literal notranslate"><span class="pre">devtool</span></code> commands use. The command is flexible enough
+to allow you to extract source code into both the workspace or a
+separate local Git repository and to use existing code that does not
+need to be extracted.</p>
+<p>Depending on your particular scenario, the arguments and options you use
+with <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> form different combinations. The following diagram
+shows common development flows you would use with the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code>
+command:</p>
+<figure class="align-center" id="id1">
+<a class="max-natural-size reference internal image-reference" href="../_images/devtool-add-flow.svg"><img alt="../_images/devtool-add-flow.svg" class="max-natural-size" src="../_images/devtool-add-flow.svg" style="width: 100%;"/>
+</a>
+<figcaption>
+<p><span class="caption-text">Common development flows of <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code></span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><p><em>Generating the New Recipe</em>: The top part of the flow shows three
+scenarios by which you could use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> to generate a recipe
+based on existing source code.</p>
+<p>In a shared development environment, it is typical for other
+developers to be responsible for various areas of source code. As a
+developer, you are probably interested in using that source code as
+part of your development within the Yocto Project. All you need is
+access to the code, a recipe, and a controlled area in which to do
+your work.</p>
+<p>Within the diagram, three possible scenarios feed into the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> workflow:</p>
+<ul>
+<li><p><em>Left</em>: The left scenario in the figure represents a common
+situation where the source code does not exist locally and needs
+to be extracted. In this situation, the source code is extracted
+to the default workspace — you do not want the files in some
+specific location outside of the workspace. Thus, everything you
+need will be located in the workspace:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool add recipe fetchuri
+</pre></div>
+</div>
+<p>With this command, <code class="docutils literal notranslate"><span class="pre">devtool</span></code> extracts the upstream
+source files into a local Git repository within the <code class="docutils literal notranslate"><span class="pre">sources</span></code>
+folder. The command then creates a recipe named recipe and a
+corresponding append file in the workspace. If you do not provide
+recipe, the command makes an attempt to determine the recipe name.</p>
+</li>
+<li><p><em>Middle</em>: The middle scenario in the figure represents a situation
+where the <code class="docutils literal notranslate"><span class="pre">srctree</span></code> has been previously prepared outside of the
+<code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace.</p>
+<p>The following command provides a new recipe name and identifies
+the existing source tree location:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool add recipe srctree
+</pre></div>
+</div>
+<p>The command examines the source code and creates a recipe named
+recipe for the code and places the recipe into the workspace.</p>
+<p>Because the extracted source code already exists, <code class="docutils literal notranslate"><span class="pre">devtool</span></code> does
+not try to relocate the source code into the workspace — only the
+new recipe is placed in the workspace.</p>
+<p>Aside from a recipe folder, the command also creates an associated
+append folder and places an initial <code class="docutils literal notranslate"><span class="pre">*.bbappend</span></code> file within.</p>
+</li>
+<li><p><em>Right</em>: The right scenario in the figure represents a situation
+where the source code does not exist locally, as in the left
+scenario. In this case, the code is again upstream and needs to be
+extracted to some local area — this time outside of the default
+workspace.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If required, <code class="docutils literal notranslate"><span class="pre">devtool</span></code> always creates a Git repository locally
+during the extraction.</p>
+</div>
+<p>Furthermore, the first positional argument <code class="docutils literal notranslate"><span class="pre">srctree</span></code> in this case
+identifies where the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command will locate the
+extracted code outside of the workspace. You need to specify an
+empty directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool add recipe srctree fetchuri
+</pre></div>
+</div>
+<p>In summary, the source code is pulled from fetchuri and extracted into the
+location defined by <code class="docutils literal notranslate"><span class="pre">srctree</span></code> as a local Git repository.</p>
+<p>Within workspace, <code class="docutils literal notranslate"><span class="pre">devtool</span></code> creates a recipe named recipe along
+with an associated append file.</p>
+</li>
+</ul>
+</li>
+<li><p><em>Edit the Recipe</em>: You can use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">edit-recipe</span></code> to open up the
+editor as defined by the <code class="docutils literal notranslate"><span class="pre">$EDITOR</span></code> environment variable and modify
+the file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool edit-recipe recipe
+</pre></div>
+</div>
+<p>From within the editor, you can make modifications to the recipe that
+take effect when you build it later.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As an alternative to the <code class="docutils literal notranslate"><span class="pre">edit-recipe</span></code>/<code class="docutils literal notranslate"><span class="pre">build</span></code>/<code class="docutils literal notranslate"><span class="pre">deploy-target</span></code>
+loop, you can use <a class="reference internal" href="#devtool-ide-sdk-section"><span class="std std-ref">devtool ide-sdk configures IDEs and bootstraps SDKs</span></a> to generate an SDK
+and an IDE configuration once, and then edit, build and deploy
+directly from the IDE, without going through <code class="docutils literal notranslate"><span class="pre">devtool</span></code> or
+<code class="docutils literal notranslate"><span class="pre">bitbake</span></code> for every change.</p>
+</div>
+</li>
+<li><p><em>Build the Recipe or Rebuild the Image</em>: The next step you take
+depends on what you are going to do with the new code.</p>
+<p>If you need to eventually move the build output to the target
+hardware, use the following <code class="docutils literal notranslate"><span class="pre">devtool</span></code> command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool build recipe
+</pre></div>
+</div>
+<p>On the other hand, if you want an image to contain the recipe’s
+packages from the workspace for immediate deployment onto a device
+(e.g. for testing purposes), you can use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build-image</span></code>
+command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool build-image image
+</pre></div>
+</div>
+</li>
+<li><p><em>Deploy the Build Output</em>: When you use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> command
+to build out your recipe, you probably want to see if the resulting
+build output works as expected on the target hardware.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This step assumes you have a previously built image that is
+already either running in QEMU or is running on actual hardware.
+Also, it is assumed that for deployment of the image to the
+target, SSH is installed in the image and, if the image is running
+on real hardware, you have network access to and from your
+development machine.</p>
+</div>
+<p>You can deploy your build output to that target hardware by using the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool deploy-target recipe target
+</pre></div>
+</div>
+<p>The target is a live target machine running as an SSH server.
+Alternatively, <code class="docutils literal notranslate"><span class="pre">target</span></code> can be an absolute path to a local
+pseudo-managed rootfs directory (e.g. one extracted by
+<code class="docutils literal notranslate"><span class="pre">runqemu-extract-sdk</span></code>, see
+<a class="reference internal" href="qemu.html#running-under-a-network-file-system-nfs-server"><span class="std std-ref">Running Under a Network File System (NFS) Server</span></a>),
+in which case the files are copied into it directly, without SSH.</p>
+<p>By default, every file installed by the recipe is deployed (except files
+that only end up in a <code class="docutils literal notranslate"><span class="pre">-staticdev</span></code>, <code class="docutils literal notranslate"><span class="pre">-dbg</span></code> or <code class="docutils literal notranslate"><span class="pre">-src</span></code> package, which
+are not useful on a live target). Use the <code class="docutils literal notranslate"><span class="pre">--package</span></code> and/or
+<code class="docutils literal notranslate"><span class="pre">--file-glob</span></code> options to deploy only a subset of the installed files
+instead, for example <code class="docutils literal notranslate"><span class="pre">--package</span> <span class="pre">my-recipe-tests</span></code> or
+<code class="docutils literal notranslate"><span class="pre">--file-glob</span> <span class="pre">"/usr/bin/*"</span></code>. Both options may be given multiple times and
+combined.</p>
+<p>You can, of course, also deploy the image you build to actual
+hardware by using the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build-image</span></code> command. However,
+<code class="docutils literal notranslate"><span class="pre">devtool</span></code> does not provide a specific command that allows you to
+deploy the image to actual hardware.</p>
+</li>
+<li><p><em>Finish Your Work With the Recipe</em>: The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code> command
+creates any patches corresponding to commits in the local Git
+repository, moves the new recipe to a more permanent layer, and then
+resets the recipe so that the recipe is built normally rather than
+from the workspace:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool finish recipe layer
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any changes you want to turn into patches must be committed to the
+Git repository in the source tree.</p>
+</div>
+<p>As mentioned, the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code> command moves the final recipe
+to its permanent layer.</p>
+<p>As a final process of the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code> command, the state of
+the standard layers and the upstream source is restored so that you
+can build the recipe from those areas rather than the workspace.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">reset</span></code> command to put things back should you
+decide you do not want to proceed with your work. If you do use this
+command, realize that the source tree is preserved.</p>
+</div>
+</li>
+</ol>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Use devtool modify to Modify the Source of an Existing Component"></a><section id="use-devtool-modify-to-modify-the-source-of-an-existing-component">
+<h2><span class="section-number">20.2 </span>Use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> to Modify the Source of an Existing Component<a class="headerlink" href="#use-devtool-modify-to-modify-the-source-of-an-existing-component" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> command prepares the way to work on existing code
+that already has a local recipe in place that is used to build the
+software. The command is flexible enough to allow you to extract code
+from an upstream source, specify the existing recipe, and keep track of
+and gather any patch files from other developers that are associated
+with the code.</p>
+<p>Depending on your particular scenario, the arguments and options you use
+with <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> form different combinations. The following
+diagram shows common development flows for the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code>
+command:</p>
+<figure class="align-center" id="id2">
+<a class="max-natural-size reference internal image-reference" href="../_images/devtool-modify-flow.svg"><img alt="../_images/devtool-modify-flow.svg" class="max-natural-size" src="../_images/devtool-modify-flow.svg" style="width: 100%;"/>
+</a>
+<figcaption>
+<p><span class="caption-text">Common development flows of <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code></span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><p><em>Preparing to Modify the Code</em>: The top part of the flow shows three
+scenarios by which you could use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> to prepare to
+work on source files. Each scenario assumes the following:</p>
+<ul class="simple">
+<li><p>The recipe exists locally in a layer external to the <code class="docutils literal notranslate"><span class="pre">devtool</span></code>
+workspace.</p></li>
+<li><p>The source files exist either upstream in an un-extracted state or
+locally in a previously extracted state.</p></li>
+</ul>
+<p>The typical situation is where another developer has created a layer
+for use with the Yocto Project and their recipe already resides in
+that layer. Furthermore, their source code is readily available
+either upstream or locally.</p>
+<ul>
+<li><p><em>Left</em>: The left scenario in the figure represents a situation
+where the source tree (<code class="docutils literal notranslate"><span class="pre">srctree</span></code>) already exists locally as a
+previously extracted Git structure outside of the <code class="docutils literal notranslate"><span class="pre">devtool</span></code>
+workspace. In this example, the recipe also exists elsewhere
+locally in its own layer.</p>
+<p>The following command tells <code class="docutils literal notranslate"><span class="pre">devtool</span></code> the recipe with which to
+work, uses the “-n” option to indicate source does not need to be
+extracted, and uses <code class="docutils literal notranslate"><span class="pre">srctree</span></code> to point to the previously extracted
+source files:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool modify -n recipe srctree
+</pre></div>
+</div>
+<p>For a recipe that sets <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">"${UNPACKDIR}"</span></code>, non-patch local
+files are expected to already be present directly in <code class="docutils literal notranslate"><span class="pre">srctree</span></code>
+at the same location as the upstream source. If they are missing
+there and you run the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code> command, any non-patch
+files that might exist next to the recipe are removed because it
+appears to <code class="docutils literal notranslate"><span class="pre">devtool</span></code> that you have deleted those files. This
+does not apply if <a class="reference internal" href="../ref-manual/variables.html#term-S"><span class="xref std std-term">S</span></a> is a subdirectory of
+<a class="reference internal" href="../ref-manual/variables.html#term-UNPACKDIR"><span class="xref std std-term">UNPACKDIR</span></a>, since in that case the local files never lived
+in <code class="docutils literal notranslate"><span class="pre">srctree</span></code> to begin with.</p>
+<p>Once the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> command finishes, it creates only an
+append file for the recipe in the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace. The
+recipe and the source code remain in their original locations.</p>
+</li>
+<li><p><em>Middle</em>: The middle scenario in the figure represents a common
+situation where the source code does not exist locally and it
+needs to be extracted from an upstream source. In this situation,
+the source is extracted into the default <code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace
+location. The recipe, in this scenario, is in its own layer
+outside the workspace (i.e. <code class="docutils literal notranslate"><span class="pre">meta-</span></code>layername).</p>
+<p>The following command identifies the recipe and, by default,
+extracts the source files:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool modify recipe
+</pre></div>
+</div>
+<p>Once <code class="docutils literal notranslate"><span class="pre">devtool</span></code> locates the recipe, <code class="docutils literal notranslate"><span class="pre">devtool</span></code> uses the recipe’s
+<a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a> statements to locate the source code and any local
+patch files from other developers.</p>
+<p>With this scenario, there is no <code class="docutils literal notranslate"><span class="pre">srctree</span></code> argument. Consequently, the
+default behavior of the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> command is to extract
+the source files pointed to by the <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a> statements into a
+local Git structure. Furthermore, the location for the extracted
+source is the default area within the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace. The
+result is that the command sets up both the source code and an
+append file within the workspace while the recipe remains in its
+original location.</p>
+<p>Additionally, any non-patch local files (i.e. files referred to
+with <code class="docutils literal notranslate"><span class="pre">file://</span></code> entries in the recipe’s <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a>
+statement, excluding <code class="docutils literal notranslate"><span class="pre">*.patch</span></code> or <code class="docutils literal notranslate"><span class="pre">*.diff</span></code> files) only end up
+in the extracted source tree if the recipe sets
+<code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">"${UNPACKDIR}"</span></code>. In that case, they are unpacked directly
+into the source tree at the same location as the upstream source,
+mixed in with the rest of the unpacked source with no separate
+area to identify them, so you need to check the recipe’s
+<a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a> to tell which files came from local <code class="docutils literal notranslate"><span class="pre">file://</span></code>
+entries. You can edit them directly in the source tree, and any
+changes you make are incorporated into the build the next time
+you build the software just as are other changes you might have
+made to the upstream source.</p>
+<p>If instead <a class="reference internal" href="../ref-manual/variables.html#term-S"><span class="xref std std-term">S</span></a> is a subdirectory of <a class="reference internal" href="../ref-manual/variables.html#term-UNPACKDIR"><span class="xref std std-term">UNPACKDIR</span></a> (the
+traditional default, e.g. <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">"${UNPACKDIR}/${BP}"</span></code>), these
+local files are unpacked into <a class="reference internal" href="../ref-manual/variables.html#term-UNPACKDIR"><span class="xref std std-term">UNPACKDIR</span></a> but outside of
+<a class="reference internal" href="../ref-manual/variables.html#term-S"><span class="xref std std-term">S</span></a>, so they never end up in the source tree at all. They
+remain purely recipe-side, and are unpacked again into the
+recipe’s real <a class="reference internal" href="../ref-manual/variables.html#term-WORKDIR"><span class="xref std std-term">WORKDIR</span></a> on every subsequent build regardless
+of <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code>; edit them next to the recipe instead.</p>
+</li>
+<li><p><em>Right</em>: The right scenario in the figure represents a situation
+where the source code also does not exist locally. In this case,
+the code is again upstream and needs to be extracted to some local
+area as a Git repository. The recipe, in this scenario, is again
+local and in its own layer outside the workspace.</p>
+<p>The following command tells <code class="docutils literal notranslate"><span class="pre">devtool</span></code> the recipe with which to
+work and, in this case, identifies a local area for the extracted
+source files that exists outside of the default <code class="docutils literal notranslate"><span class="pre">devtool</span></code>
+workspace:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool modify recipe srctree
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You cannot provide a URL for <code class="docutils literal notranslate"><span class="pre">srctree</span></code> using the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> command.</p>
+</div>
+<p>As with all extractions, the command uses the recipe’s <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a>
+statements to locate the source files and any associated patch
+files. Non-patch files only end up in <code class="docutils literal notranslate"><span class="pre">srctree</span></code> if the recipe
+sets <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">"${UNPACKDIR}"</span></code>; otherwise they are unpacked into
+<a class="reference internal" href="../ref-manual/variables.html#term-UNPACKDIR"><span class="xref std std-term">UNPACKDIR</span></a> but outside of <a class="reference internal" href="../ref-manual/variables.html#term-S"><span class="xref std std-term">S</span></a> and never reach
+<code class="docutils literal notranslate"><span class="pre">srctree</span></code> at all.</p>
+<p>Once the files are located, the command by default extracts them
+into <code class="docutils literal notranslate"><span class="pre">srctree</span></code>.</p>
+<p>Within workspace, <code class="docutils literal notranslate"><span class="pre">devtool</span></code> creates an append file for the
+recipe. The recipe remains in its original location but the source
+files are extracted to the location you provide with <code class="docutils literal notranslate"><span class="pre">srctree</span></code>.</p>
+</li>
+</ul>
+</li>
+<li><p><em>Edit the Source</em>: Once you have used the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> command,
+you are free to make changes to the source files. You can use any
+editor you like to make and save your source code modifications.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As an alternative to the manual edit/<code class="docutils literal notranslate"><span class="pre">build</span></code>/<code class="docutils literal notranslate"><span class="pre">deploy-target</span></code>
+loop, you can use <a class="reference internal" href="#devtool-ide-sdk-section"><span class="std std-ref">devtool ide-sdk configures IDEs and bootstraps SDKs</span></a> to generate an SDK
+and an IDE configuration once, and then edit, build and deploy
+directly from the IDE, without going through <code class="docutils literal notranslate"><span class="pre">devtool</span></code> or
+<code class="docutils literal notranslate"><span class="pre">bitbake</span></code> for every change.</p>
+</div>
+</li>
+<li><p><em>Build the Recipe or Rebuild the Image</em>: The next step you take
+depends on what you are going to do with the new code.</p>
+<p>If you need to eventually move the build output to the target
+hardware, use the following <code class="docutils literal notranslate"><span class="pre">devtool</span></code> command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool build recipe
+</pre></div>
+</div>
+<p>On the other hand, if you want an image to contain the recipe’s
+packages from the workspace for immediate deployment onto a device
+(e.g. for testing purposes), you can use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build-image</span></code>
+command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool build-image image
+</pre></div>
+</div>
+</li>
+<li><p><em>Deploy the Build Output</em>: When you use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> command
+to build out your recipe, you probably want to see if the resulting
+build output works as expected on target hardware.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This step assumes you have a previously built image that is
+already either running in QEMU or running on actual hardware.
+Also, it is assumed that for deployment of the image to the
+target, SSH is installed in the image and if the image is running
+on real hardware that you have network access to and from your
+development machine.</p>
+</div>
+<p>You can deploy your build output to that target hardware by using the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool deploy-target recipe target
+</pre></div>
+</div>
+<p>The target is a live target machine running as an SSH server.
+Alternatively, <code class="docutils literal notranslate"><span class="pre">target</span></code> can be an absolute path to a local
+pseudo-managed rootfs directory, in which case the files are copied
+into it directly, without SSH.</p>
+<p>You can, of course, use other methods to deploy the image you built
+using the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build-image</span></code> command to actual hardware.
+<code class="docutils literal notranslate"><span class="pre">devtool</span></code> does not provide a specific command to deploy the image
+to actual hardware.</p>
+</li>
+<li><p><em>Finish Your Work With the Recipe</em>: The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code> command
+creates any patches corresponding to commits in the local Git
+repository, updates the recipe to point to them (or creates a
+<code class="docutils literal notranslate"><span class="pre">.bbappend</span></code> file to do so, depending on the specified destination
+layer), and then resets the recipe so that the recipe is built
+normally rather than from the workspace:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool finish recipe layer
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any changes you want to turn into patches must be staged and
+committed within the local Git repository before you use the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code> command.</p>
+</div>
+<p>Because there is no need to move the recipe, <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code>
+either updates the original recipe in the original layer or the
+command creates a <code class="docutils literal notranslate"><span class="pre">.bbappend</span></code> file in a different layer as provided
+by layer. If the recipe sets <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">"${UNPACKDIR}"</span></code>, any changes you
+made directly to local files in the source tree are written back to
+the original files next to the recipe during the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code>
+command.</p>
+<p>As a final process of the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code> command, the state of
+the standard layers and the upstream source is restored so that you
+can build the recipe from those areas rather than from the workspace.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">reset</span></code> command to put things back should you
+decide you do not want to proceed with your work. If you do use this
+command, realize that the source tree is preserved.</p>
+</div>
+</li>
+</ol>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/devtool ide-sdk configures IDEs and bootstraps SDKs"></a><section id="devtool-ide-sdk-configures-ides-and-bootstraps-sdks">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/devtool ide-sdk configures IDEs and bootstraps SDKs"></a><span id="devtool-ide-sdk-section"></span><h2><span class="section-number">20.3 </span><code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> configures IDEs and bootstraps SDKs<a class="headerlink" href="#devtool-ide-sdk-configures-ides-and-bootstraps-sdks" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> command configures an IDE for working on the source
+code of one or more recipes. The tools required for cross-development and
+remote debugging depend on the recipe’s programming language and build
+system. For example:</p>
+<ul class="simple">
+<li><p>A C/C++ project usually uses CMake or Meson.</p></li>
+<li><p>A Python project uses setuptools or one of its successors.</p></li>
+<li><p>A Rust project uses Cargo.</p></li>
+</ul>
+<p>The IDE plugins needed to integrate a build system with the IDE, and their
+corresponding settings, are usually specific to that build system too. To
+hide these details from the user, <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> does two things:</p>
+<ul class="simple">
+<li><p>It generates any kind of SDK needed for cross-development and remote
+debugging of the specified recipes.</p></li>
+<li><p>It generates the configuration for the IDE (and the IDE plugins) for using
+the cross-toolchain and remote debugging tools provided by the SDK directly
+from the IDE.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> can do this in one of two modes: the default
+<a class="reference internal" href="#modified-mode"><span class="std std-ref">“modified”</span></a> mode, which uses the
+<code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace created by <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> together with BitBake’s
+per-recipe <a class="reference internal" href="../ref-manual/terms.html#term-Sysroot"><span class="xref std std-term">Sysroots</span></a>; and
+<a class="reference internal" href="#shared-sysroots-mode"><span class="std std-ref">“shared”</span></a> mode
+(<code class="docutils literal notranslate"><span class="pre">--mode=shared</span></code>), which instead bootstraps a full SDK/eSDK-like
+environment with shared <a class="reference internal" href="../ref-manual/terms.html#term-Sysroot"><span class="xref std std-term">Sysroots</span></a>, for cases where the
+default <code class="docutils literal notranslate"><span class="pre">devtool</span></code>/<code class="docutils literal notranslate"><span class="pre">bitbake</span></code> integration is not suitable. Both modes can
+also be <a class="reference internal" href="#combining-modified-and-shared-mode"><span class="std std-ref">combined</span></a>
+by repeating the <code class="docutils literal notranslate"><span class="pre">--mode</span></code> option. All of this is covered in more detail
+below.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Modified mode"></a><section id="modified-mode">
+<h3><span class="section-number">20.3.1 </span>Modified mode<a class="headerlink" href="#modified-mode" title="Link to this heading"></a></h3>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Design and architecture"></a><section id="design-and-architecture">
+<h4><span class="section-number">20.3.1.1 </span>Design and architecture<a class="headerlink" href="#design-and-architecture" title="Link to this heading"></a></h4>
+<p>A key point of this design is that generating the SDK and the IDE
+configuration is a separate step from actually working on the code. This is
+what sets <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> apart from the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> based workflow
+(see <a class="reference internal" href="../sdk-manual/extensible.html#using-devtool"><span class="std std-ref">Using devtool in Your SDK Workflow</span></a>), where every edit/build/deploy/test iteration goes
+through <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> and
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code>, and therefore through <code class="docutils literal notranslate"><span class="pre">bitbake</span></code>, every time.
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> is itself a <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> <code class="docutils literal notranslate"><span class="pre">tinfoil</span></code> client, but it drives
+<code class="docutils literal notranslate"><span class="pre">bitbake</span></code> only to generate the SDK, i.e. to build the recipe (and the
+image) so that their <a class="reference internal" href="../ref-manual/variables.html#term-WORKDIR"><span class="xref std std-term">WORKDIR</span></a> is fully populated. Once the SDK is
+there, editing the source code, building, deploying and debugging all happen
+directly in the IDE, independently of <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> and without calling
+<code class="docutils literal notranslate"><span class="pre">bitbake</span></code> for every change: <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> generates an IDE
+configuration that points the IDE directly at the build tool, the
+cross-toolchain and the debugger provided by the SDK. <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code>
+only needs to be re-run later on, e.g. if a recipe’s dependencies or its
+build configuration change:</p>
+<figure class="align-center" id="id3">
+<a class="max-natural-size reference internal image-reference" href="../_images/devtool-ide-sdk-workflow.svg"><img alt="../_images/devtool-ide-sdk-workflow.svg" class="max-natural-size" src="../_images/devtool-ide-sdk-workflow.svg" style="width: 100%;"/>
+</a>
+<figcaption>
+<p><span class="caption-text">Typical <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> use case</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Let’s now take a closer look at how <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> and the generated IDE
+configuration make use of a regular <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> environment as a SDK to
+achieve this, covering both the build and the remote debug session.
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> needs at least one recipe in <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> state
+(i.e. using <a class="reference internal" href="../ref-manual/classes.html#ref-classes-externalsrc"><span class="std std-ref">externalsrc</span></a> to build from the <code class="docutils literal notranslate"><span class="pre">devtool</span></code>
+workspace) and an image recipe that is used for the development.
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> reads all the details of how <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> builds the recipe
+via the <code class="docutils literal notranslate"><span class="pre">tinfoil</span></code> API, and uses this information to:</p>
+<ul class="simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> to compile all the parts of the SDK.</p></li>
+<li><p>Replicate <code class="docutils literal notranslate"><span class="pre">bitbake</span></code>’s exact build configuration into an IDE configuration
+for working on that recipe’s source; a separate IDE configuration, i.e. a
+separate recipe workspace instance (see below), is generated for every
+recipe.</p></li>
+</ul>
+<p>The recipe’s <a class="reference internal" href="../ref-manual/variables.html#term-WORKDIR"><span class="xref std std-term">WORKDIR</span></a> already contains everything needed for
+cross-development. Let’s briefly recap how <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> normally builds a
+recipe, up to <a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-install"><span class="std std-ref">do_install</span></a>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-configure"><span class="std std-ref">do_configure</span></a> and <a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-compile"><span class="std std-ref">do_compile</span></a> build the
+sources into <a class="reference internal" href="../ref-manual/variables.html#term-B"><span class="xref std std-term">B</span></a>, the build directory, using the native,
+host-runnable tools in <a class="reference internal" href="../ref-manual/variables.html#term-RECIPE_SYSROOT_NATIVE"><span class="xref std std-term">RECIPE_SYSROOT_NATIVE</span></a>
+(<code class="docutils literal notranslate"><span class="pre">recipe-sysroot-native</span></code>) — e.g. the build tool (<code class="docutils literal notranslate"><span class="pre">cmake</span></code>), the
+cross-compiler, and the debugger (<code class="docutils literal notranslate"><span class="pre">gdb</span></code>) — against the target
+headers and libraries in <a class="reference internal" href="../ref-manual/variables.html#term-RECIPE_SYSROOT"><span class="xref std std-term">RECIPE_SYSROOT</span></a> (<code class="docutils literal notranslate"><span class="pre">recipe-sysroot</span></code>).</p></li>
+<li><p><a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-install"><span class="std std-ref">do_install</span></a> installs the compiled output (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install</span></code>)
+into <a class="reference internal" href="../ref-manual/variables.html#term-D"><span class="xref std std-term">D</span></a> (<code class="docutils literal notranslate"><span class="pre">image</span></code>), where the unstripped, but relocated binaries,
+as well as additionally installed files, end up.</p></li>
+</ul>
+<p>The exact same tools and locations are used by an IDE configured by
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code>. The source code itself, <a class="reference internal" href="../ref-manual/variables.html#term-S"><span class="xref std std-term">S</span></a>, is not
+part of <a class="reference internal" href="../ref-manual/variables.html#term-WORKDIR"><span class="xref std std-term">WORKDIR</span></a> in this workflow: it is the source tree extracted by
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> into the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace, which is exactly where
+the IDE opens and edits it. From this, <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code>
+generates an IDE configuration (e.g. a build tool preset and a debugger
+launch configuration) that simply points the IDE at the existing build
+tool binary in <code class="docutils literal notranslate"><span class="pre">recipe-sysroot-native</span></code>. From then on, the IDE calls
+that build tool directly, without going through <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> or
+<code class="docutils literal notranslate"><span class="pre">bitbake</span></code> again, but with the exact same configuration <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> or
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> would use, e.g. a generated CMakePreset or Meson cross
+file that points to the cross-compiler in
+<code class="docutils literal notranslate"><span class="pre">recipe-sysroot-native</span></code> and the target sysroot in <code class="docutils literal notranslate"><span class="pre">recipe-sysroot</span></code>.</p>
+<p>For remote debugging, the IDE manages a debugger (e.g. GDB) on the host
+instead — the debugger itself is one of those native tools in
+<code class="docutils literal notranslate"><span class="pre">recipe-sysroot-native</span></code> too. The debugger gets its debug symbols for
+the recipe’s own binary from <code class="docutils literal notranslate"><span class="pre">D</span></code>, and for every other shared library on
+the target from the <code class="docutils literal notranslate"><span class="pre">rootfs-dbg</span></code> directory in the image recipe’s
+<a class="reference internal" href="../ref-manual/variables.html#term-WORKDIR"><span class="xref std std-term">WORKDIR</span></a> (see
+<a class="reference internal" href="#devtool-ide-sdk-image-debug-settings"><span class="std std-ref">the image settings note</span></a>). The
+debugger then connects to a debug-server (e.g. <code class="docutils literal notranslate"><span class="pre">gdbserver</span></code>) running on
+the target device, which launches or attaches to the actual application
+binary there.</p>
+<p>The same architecture also allows the IDE to be configured to use further
+tools beyond the build tool, cross-compiler and debugger, e.g.
+<code class="docutils literal notranslate"><span class="pre">clang-tidy</span></code>: any such tool just needs to be added as a native tool in
+<code class="docutils literal notranslate"><span class="pre">recipe-sysroot-native</span></code>, in the Yocto reproducible way, for
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> to be able to point the IDE at it:</p>
+<figure class="align-center" id="id4">
+<a class="max-natural-size reference internal image-reference" href="../_images/devtool-ide-sdk-architecture.svg"><img alt="../_images/devtool-ide-sdk-architecture.svg" class="max-natural-size" src="../_images/devtool-ide-sdk-architecture.svg" style="width: 100%;"/>
+</a>
+<figcaption>
+<p><span class="caption-text">Architecture of <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code></span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>To summarize the design described above, for supported build systems
+modified mode brings two key benefits:</p>
+<ul>
+<li><p>The source code of the recipe is in the workspace created by
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> or <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code>.
+Using <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code>, <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build-image</span></code>,
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> or <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> is possible.
+Also <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> can be used to update the SDK and the IDE
+configuration at any time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> aims to support multiple programming languages and
+multiple IDEs natively, meaning the IDE is configured to call the build
+tool (e.g. <code class="docutils literal notranslate"><span class="pre">cmake</span></code> or <code class="docutils literal notranslate"><span class="pre">meson</span></code>) directly. This has two main advantages:
+it is usually much faster than calling <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code>, and it lets you
+benefit from the integration that IDEs like VSCode offer for tools such as
+CMake or GDB.</p>
+<p>Supporting many programming languages and IDEs is an elaborate,
+constantly evolving task, so support for IDEs is implemented as plugins.
+Optional layers can also provide plugins.</p>
+<p>For recipes using a programming language or build system not yet supported
+by <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code>, an IDE configuration which uses the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> based workflow described above is generated as a
+fallback.</p>
+</li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> is an alternative to using one of the SDK installers,
+i.e. the standard SDK built by the <a class="reference internal" href="../ref-manual/classes.html#ref-classes-populate-sdk"><span class="std std-ref">populate_sdk</span></a> class
+(<code class="docutils literal notranslate"><span class="pre">bitbake</span> <span class="pre">-c</span> <span class="pre">populate_sdk</span></code>) or the extensible SDK (eSDK) built by the
+<a class="reference internal" href="../ref-manual/classes.html#id1"><span class="std std-ref">populate_sdk_ext</span></a> class
+(<code class="docutils literal notranslate"><span class="pre">bitbake</span> <span class="pre">-c</span> <span class="pre">populate_sdk_ext</span></code>): it can create SDKs offering all the
+functionality of the SDK and eSDK installers, but is much more flexible.
+For example, it is very easy to change <a class="reference internal" href="../ref-manual/variables.html#term-MACHINE"><span class="xref std std-term">MACHINE</span></a> in the
+<a class="reference internal" href="../ref-manual/structure.html#structure-build-conf-local-conf"><span class="std std-ref">build/conf/local.conf</span></a> file, update the layer metadata, and
+then regenerate the SDK. When a
+<a class="reference internal" href="../overview-manual/concepts.html#shared-state-cache"><span class="std std-ref">Shared State Cache</span></a> is available, e.g. shared
+between developers or with the autobuilder, building an SDK installer becomes
+less important in the first place, as
+<a class="reference external" href="https://docs.yoctoproject.org/bitbake/2.20/bitbake-user-manual/bitbake-user-manual-environment-setup.html" title="(in Bitbake Version: 2.20)"><span class="xref std std-doc">bitbake-setup</span></a>
+can quickly replicate the layers and build configuration, and
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> can then quickly regenerate an equivalent SDK straight
+from that cache.</p>
+<p>Let’s take a look at an example of how to use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code>.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Setting up SSH access"></a><section id="setting-up-ssh-access">
+<h4><span class="section-number">20.3.1.2 </span>Setting up SSH access<a class="headerlink" href="#setting-up-ssh-access" title="Link to this heading"></a></h4>
+<p>In order to use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code>, SSH access to the target is needed, i.e.
+the image needs an SSH server (<code class="docutils literal notranslate"><span class="pre">ssh-server-dropbear</span></code> or
+<code class="docutils literal notranslate"><span class="pre">ssh-server-openssh</span></code>). See the
+“<a class="reference internal" href="customizing-images.html#customizing-images-using-custom-image-features-and-extra-image-features"><span class="std std-ref">Customizing Images Using Custom IMAGE_FEATURES and EXTRA_IMAGE_FEATURES</span></a>”
+section for how to add it, and the “<a class="reference internal" href="../ref-manual/features.html#image-features"><span class="std std-ref">Image Features</span></a>”
+section of the Yocto Project Reference Manual for the related
+<code class="docutils literal notranslate"><span class="pre">allow-root-login</span></code>, <code class="docutils literal notranslate"><span class="pre">allow-empty-password</span></code> and <code class="docutils literal notranslate"><span class="pre">empty-root-password</span></code>
+features. To simplify usage during development, the
+<a class="reference internal" href="../ref-manual/fragments.html#ref-fragments-root-login-with-empty-password"><span class="std std-ref">core/yocto/root-login-with-empty-password</span></a> configuration fragment
+enables a passwordless root login over SSH.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/devtool-ide-sdk-image-debug-settings"></a><div class="admonition note" id="devtool-ide-sdk-image-debug-settings">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> automatically adds everything else needed for
+debugging, e.g. <a class="reference internal" href="../ref-manual/variables.html#term-IMAGE_GEN_DEBUGFS"><span class="xref std std-term">IMAGE_GEN_DEBUGFS</span></a>, <a class="reference internal" href="../ref-manual/variables.html#term-IMAGE_FSTYPES_DEBUGFS"><span class="xref std std-term">IMAGE_FSTYPES_DEBUGFS</span></a>, the
+<a class="extlink-oecore_path reference external" href="https://git.openembedded.org/openembedded-core/tree/meta/classes-recipe/image-combined-dbg.bbclass">image-combined-dbg</a>
+class, <code class="docutils literal notranslate"><span class="pre">gdbserver</span></code>/<code class="docutils literal notranslate"><span class="pre">lldb-server</span></code>, and the
+recipes being worked on. It writes only the settings it still needs
+into the image recipe’s <code class="docutils literal notranslate"><span class="pre">.bbappend</span></code> file in the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace, and
+removes them again once they are no longer required, so there is no
+need to add any of this to <code class="docutils literal notranslate"><span class="pre">local.conf</span></code> manually.</p>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Generating the SDK and IDE configuration"></a><section id="generating-the-sdk-and-ide-configuration">
+<h4><span class="section-number">20.3.1.3 </span>Generating the SDK and IDE configuration<a class="headerlink" href="#generating-the-sdk-and-ide-configuration" title="Link to this heading"></a></h4>
+<p>Assuming the BitBake environment is set up correctly and a <code class="docutils literal notranslate"><span class="pre">devtool</span></code>
+workspace has been created for the recipe using <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span> <span class="pre">my-recipe</span></code>
+(or, for a more useful debug build, <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span> <span class="pre">my-recipe</span> <span class="pre">--debug-build</span></code>),
+the following command can create the SDK and the configuration for VSCode in
+the recipe’s <code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool ide-sdk my-recipe core-image-minimal --target root@192.168.7.2
+</pre></div>
+</div>
+<p>VSCode is configured here because it is the default IDE whenever the <code class="docutils literal notranslate"><span class="pre">code</span></code>
+executable is found in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. Otherwise, the default is <code class="docutils literal notranslate"><span class="pre">--ide=none</span></code>,
+see <a class="reference internal" href="#selecting-the-ide"><span class="std std-ref">Selecting the IDE</span></a>.</p>
+<p>The command requires an image recipe (<code class="docutils literal notranslate"><span class="pre">core-image-minimal</span></code> for this
+example) that is used to create the SDK.
+This firmware image should also be installed on the target device.
+It is possible to pass multiple recipes:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool ide-sdk my-recipe-1 my-recipe-2 core-image-minimal --target root@192.168.7.2
+</pre></div>
+</div>
+<p>If only an image recipe is passed, all recipes currently modified in the
+<code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace (i.e. everything with a
+<code class="docutils literal notranslate"><span class="pre">&lt;workspace&gt;/appends/*.bbappend</span></code> file) are used automatically, so the above
+is usually equivalent to just:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool ide-sdk core-image-minimal --target root@192.168.7.2
+</pre></div>
+</div>
+<p>What exactly this command does depends on the build tool used by the
+recipe. The basic idea is to configure the IDE to call the build tool
+exactly as <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> does.</p>
+<p>For example, for a recipe that inherits <a class="reference internal" href="../ref-manual/classes.html#ref-classes-cmake"><span class="std std-ref">cmake</span></a>, a CMake
+preset is created; VSCode’s CMake Tools plugin supports these presets
+directly. This shows how the build configuration used by <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> is
+exported to an IDE configuration that produces exactly the same build
+results.</p>
+<p>Seamless remote debugging support is important for a cross-SDK.
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> automatically generates the helper scripts needed to
+deploy compiled artifacts to the target device, as well as the
+configuration needed for the debugger and the IDE.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To ensure that the debug symbols on the build machine match the binaries
+running on the target device, it is essential that the image built by
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> is running on the target device.</p>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Debugging on a target"></a><section id="debugging-on-a-target">
+<h4><span class="section-number">20.3.1.4 </span>Debugging on a target<a class="headerlink" href="#debugging-on-a-target" title="Link to this heading"></a></h4>
+<p>The target is selected with <code class="docutils literal notranslate"><span class="pre">--target</span></code>, which takes an SSH destination
+(<code class="docutils literal notranslate"><span class="pre">[user@]host</span></code>, default <code class="docutils literal notranslate"><span class="pre">root@192.168.7.2</span></code>), and <code class="docutils literal notranslate"><span class="pre">--port</span></code> if SSH listens
+on a port other than 22. It can be a real device, a <a class="reference internal" href="qemu.html"><span class="doc">QEMU</span></a>
+instance or any other device running the image built by <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code>.</p>
+<p>Every debug configuration consumes one debug server port on the target,
+counting up from <code class="docutils literal notranslate"><span class="pre">1234</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--gdbserver-port-start</span></code> to start at a
+different port, e.g. to run several <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> instances on the same
+host at the same time. The option applies to all debug servers, i.e. to
+<code class="docutils literal notranslate"><span class="pre">gdbserver</span></code> as well as <code class="docutils literal notranslate"><span class="pre">lldb-server</span></code>.</p>
+<p>If the ssh host key of the target changes frequently, e.g. because the target
+is re-flashed often, use <code class="docutils literal notranslate"><span class="pre">--no-host-check</span></code> to disable ssh host key checking.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/QEMU target with slirp networking"></a><section id="qemu-target-with-slirp-networking">
+<h5><span class="section-number">20.3.1.4.1 </span>QEMU target with slirp networking<a class="headerlink" href="#qemu-target-with-slirp-networking" title="Link to this heading"></a></h5>
+<p>A QEMU target started with <code class="docutils literal notranslate"><span class="pre">runqemu</span> <span class="pre">slirp</span></code> (see the <code class="docutils literal notranslate"><span class="pre">slirp</span></code> option in
+“<a class="reference internal" href="qemu.html#runqemu-command-line-options"><span class="std std-ref">runqemu Command-Line Options</span></a>”) needs no root
+privileges, but is only reachable through forwarded host ports.
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> supports this
+setup: it adds the port forwards required by the debug servers to
+<code class="docutils literal notranslate"><span class="pre">QB_SLIRP_OPT</span></code> in the image’s <code class="docutils literal notranslate"><span class="pre">.bbappend</span></code> file, so that <code class="docutils literal notranslate"><span class="pre">runqemu</span></code> reads
+them from the image’s <code class="docutils literal notranslate"><span class="pre">.qemuboot.conf</span></code> file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool ide-sdk my-recipe core-image-minimal --target root@localhost --port 2222
+$ runqemu slirp serialstdio snapshot
+</pre></div>
+</div>
+<p>QEMU instances reached through slirp get a new ssh host key on every boot.
+Therefore, ssh host key checking is disabled automatically for the loopback
+targets <code class="docutils literal notranslate"><span class="pre">localhost</span></code>, <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> and <code class="docutils literal notranslate"><span class="pre">::1</span></code>, and <code class="docutils literal notranslate"><span class="pre">--no-host-check</span></code> is
+not needed.</p>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Booting the target from an NFS-exported root filesystem"></a><section id="booting-the-target-from-an-nfs-exported-root-filesystem">
+<h4><span class="section-number">20.3.1.5 </span>Booting the target from an NFS-exported root filesystem<a class="headerlink" href="#booting-the-target-from-an-nfs-exported-root-filesystem" title="Link to this heading"></a></h4>
+<p>As an alternative to installing the image and deploying build output over
+SSH for every debug session, <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> can boot the target from
+an NFS-exported root filesystem, automating the manual
+<a class="reference internal" href="qemu.html#running-under-a-network-file-system-nfs-server"><span class="std std-ref">Running Under a Network File System (NFS) Server</span></a>
+workflow. Passing <code class="docutils literal notranslate"><span class="pre">--nfs=rootfs</span></code> (or <code class="docutils literal notranslate"><span class="pre">--nfs=rootfs-dbg</span></code> to also include
+the debug filesystem) extracts the selected root filesystem below
+<code class="docutils literal notranslate"><span class="pre">&lt;workspace&gt;/nfs-exports/&lt;image-recipe&gt;/</span></code> and generates a
+<code class="docutils literal notranslate"><span class="pre">runqemu-rootfs</span></code>/<code class="docutils literal notranslate"><span class="pre">runqemu-rootfs-dbg</span></code> helper script to boot QEMU with
+that root filesystem mounted over NFS:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool ide-sdk my-recipe core-image-minimal --nfs=rootfs-dbg --target root@192.168.7.2
+$ build/workspace/nfs-exports/core-image-minimal/runqemu-rootfs-dbg nographic
+</pre></div>
+</div>
+<p>This changes the relationship between the SDK, the target device and the
+debug symbols compared to the architecture described above: instead of a
+separate <code class="docutils literal notranslate"><span class="pre">rootfs</span></code> booted by the target and a <code class="docutils literal notranslate"><span class="pre">rootfs-dbg</span></code> only
+consulted by the debugger on the host, both the target and the debugger
+now use the same NFS-exported <code class="docutils literal notranslate"><span class="pre">rootfs-dbg</span></code>:</p>
+<figure class="align-center" id="id5">
+<a class="max-natural-size reference internal image-reference" href="../_images/devtool-ide-sdk-nfs-architecture.svg"><img alt="../_images/devtool-ide-sdk-nfs-architecture.svg" class="max-natural-size" src="../_images/devtool-ide-sdk-nfs-architecture.svg" style="width: 100%;"/>
+</a>
+<figcaption>
+<p><span class="caption-text">Architecture of <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span> <span class="pre">--nfs=rootfs-dbg</span></code></span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--nfs-extract-dir=DIR</span></code> to extract below <code class="docutils literal notranslate"><span class="pre">DIR/&lt;image-recipe&gt;/</span></code>
+instead of the default location in the <code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace, for example when
+the NFS server may only export a particular directory. Note that every
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span> <span class="pre">--nfs</span></code> run re-extracts the root filesystem from scratch,
+which discards everything previously deployed into it.</p>
+<p>To boot a real hardware target instead of QEMU, <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span> <span class="pre">--nfs</span></code>
+also generates an <code class="docutils literal notranslate"><span class="pre">export-hw-rootfs</span></code> (or <code class="docutils literal notranslate"><span class="pre">export-hw-rootfs-dbg</span></code>) helper
+script next to the <code class="docutils literal notranslate"><span class="pre">runqemu-rootfs</span></code> (or <code class="docutils literal notranslate"><span class="pre">runqemu-rootfs-dbg</span></code>) helper in
+<code class="docutils literal notranslate"><span class="pre">&lt;workspace&gt;/nfs-exports/&lt;image-recipe&gt;/</span></code>. It exports the root filesystem
+with
+<code class="docutils literal notranslate"><span class="pre">runqemu-export-rootfs</span></code> and serves <a class="reference internal" href="../ref-manual/variables.html#term-DEPLOY_DIR_IMAGE"><span class="xref std std-term">DEPLOY_DIR_IMAGE</span></a> over HTTP
+(port 8080 by default, set the <code class="docutils literal notranslate"><span class="pre">PORT</span></code> environment variable to change it),
+so that a boot loader (e.g. U-Boot with its <code class="docutils literal notranslate"><span class="pre">wget</span></code> command) can fetch the
+kernel while the root filesystem is mounted over NFS. Since the target
+hardware and boot loader setup differ widely, this script covers the typical
+case and is meant to be adapted as needed. It requires the build environment
+to be sourced.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">--nfs</span></code>, the deploy scripts generated by <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> (and
+thus the deploy tasks of the IDE) copy the build output of the recipe
+directly into the exported root filesystem on the host instead of using SSH.
+This works because <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> accepts the absolute path of a
+local root filesystem directory as target. The same can be done manually, e.g.:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool deploy-target my-recipe \
+      /path/to/build/workspace/nfs-exports/core-image-minimal/rootfs-dbg
+</pre></div>
+</div>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--nfs=rootfs-dbg</span></code>, the debugger looks up the debug symbols and
+source files of other recipes’ shared libraries (i.e. everything besides
+the recipe(s) being worked on) inside the <code class="docutils literal notranslate"><span class="pre">rootfs-dbg</span></code> folder of the
+image’s build directory, which is only refreshed by rebuilding the whole
+image. With <code class="docutils literal notranslate"><span class="pre">--nfs=rootfs-dbg</span></code>, those same lookups are pointed at the
+NFS-exported <code class="docutils literal notranslate"><span class="pre">rootfs-dbg</span></code> instead — the same directory the target
+already boots from and that <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> writes into.</p>
+<p>Both <code class="docutils literal notranslate"><span class="pre">--nfs=rootfs</span></code> and <code class="docutils literal notranslate"><span class="pre">--nfs=rootfs-dbg</span></code> work for debugging with GDB.
+The difference is where the debug symbols are available, as described above
+and below.</p>
+<p>Since the target is booted directly from <code class="docutils literal notranslate"><span class="pre">rootfs-dbg</span></code>, the debug symbols
+are also present on the target itself, not just on the development host.
+This relies on the
+<a class="extlink-oecore_path reference external" href="https://git.openembedded.org/openembedded-core/tree/meta/classes-recipe/image-combined-dbg.bbclass">image-combined-dbg</a>
+class (enabled automatically, see
+<a class="reference internal" href="#devtool-ide-sdk-image-debug-settings"><span class="std std-ref">the image settings note</span></a>), which
+combines the
+unstripped binaries and their debug symbols into <code class="docutils literal notranslate"><span class="pre">rootfs-dbg</span></code>, unlike a
+plain <code class="docutils literal notranslate"><span class="pre">rootfs</span></code> where symbols are split out into separate <code class="docutils literal notranslate"><span class="pre">-dbg</span></code>
+packages that are not installed.
+Having them together on the target makes tools like <code class="docutils literal notranslate"><span class="pre">perf</span></code> or
+<code class="docutils literal notranslate"><span class="pre">trace-cmd</span></code>, run directly on the target, produce properly symbolicated
+output. The same debug symbols are also useful to obtain test code
+coverage.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Using VSCode"></a><section id="using-vscode">
+<h4><span class="section-number">20.3.1.6 </span>Using VSCode<a class="headerlink" href="#using-vscode" title="Link to this heading"></a></h4>
+<p>VSCode is the default IDE if the <code class="docutils literal notranslate"><span class="pre">code</span></code> executable is found in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>
+(see <a class="reference internal" href="#selecting-the-ide"><span class="std std-ref">Selecting the IDE</span></a>). Some hints about using
+VSCode:</p>
+<ul>
+<li><p>VSCode can be used to work on the BitBake recipes or the application
+source code.
+Usually there is one instance of VSCode running in the folder where the
+BitBake recipes are. This instance has the
+<a class="reference external" href="https://marketplace.visualstudio.com/items?itemName=yocto-project.yocto-bitbake">Yocto Project BitBake plugin</a>
+running.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Some VSCode plugins (Python, BitBake and others) try to index every
+file in the workspace, which can make your system unusable while it
+churns through large generated directories. A build environment set
+up with <code class="docutils literal notranslate"><span class="pre">bitbake-setup</span></code> avoids this for this “meta” instance: it
+generates (and keeps updated) a <code class="docutils literal notranslate"><span class="pre">bitbake.code-workspace</span></code> multi-root
+workspace file with appropriate excludes for the layers and
+<code class="docutils literal notranslate"><span class="pre">build/conf</span></code>. For each per-recipe workspace instance (see below),
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> generates its own <code class="docutils literal notranslate"><span class="pre">settings.json</span></code> with a
+similar ignore list, excluding directories such as <code class="docutils literal notranslate"><span class="pre">oe-workdir</span></code>
+and <code class="docutils literal notranslate"><span class="pre">oe-logs</span></code>.</p>
+</div>
+<p>The BitBake plugin also offers to create devtool workspaces and run
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> with a few mouse clicks.
+Of course, issuing commands in the terminal works as well.</p>
+</li>
+<li><p>To work on the source code of a recipe another instance of VSCode is
+started in the recipe’s workspace. Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ code build/workspace/sources/my-recipe
+</pre></div>
+</div>
+<p>This instance of VSCode uses plugins that are useful for the development
+of the application. <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> generates the necessary
+<code class="docutils literal notranslate"><span class="pre">extensions.json</span></code>, <code class="docutils literal notranslate"><span class="pre">settings.json</span></code>, <code class="docutils literal notranslate"><span class="pre">tasks.json</span></code> and <code class="docutils literal notranslate"><span class="pre">launch.json</span></code>
+configuration files for all the involved plugins.</p>
+<p>When the source code folder present in the workspace folder is opened in
+VSCode for the first time, a pop-up message recommends installing the
+required plugins.
+After accepting the installation of the plugins, working with the source
+code or some debugging tasks should work as usual with VSCode.</p>
+<p>Starting the VSCode instances in the recipe workspace folders can also be
+done by a mouse click on the recipe workspaces in the first VSCode
+instance.</p>
+</li>
+<li><p>To work with CMake press <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">p</span></code>, type <code class="docutils literal notranslate"><span class="pre">cmake</span></code>. This will
+show some possible commands like selecting a CMake preset, compiling or
+running CTest.</p>
+<p>For recipes inheriting <a class="reference internal" href="../ref-manual/classes.html#ref-classes-cmake-qemu"><span class="std std-ref">cmake-qemu</span></a> rather than
+<a class="reference internal" href="../ref-manual/classes.html#ref-classes-cmake"><span class="std std-ref">cmake</span></a>, executing cross-compiled unit tests on the host
+can be supported transparently with QEMU user-mode.</p>
+</li>
+<li><p>To work with Meson press <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">p</span></code>, type <code class="docutils literal notranslate"><span class="pre">meson</span></code>. This will
+show some possible commands like compiling or executing the unit tests.</p>
+<p>A note on running cross-compiled unit tests on the host: Meson enables
+support for QEMU user mode by default. It is expected that the execution
+of the unit tests from the IDE will work without any additional steps,
+given that the code is suitable for the execution on the host machine.</p>
+</li>
+<li><p>For C/C++ IntelliSense (code completion, navigation and diagnostics),
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> configures either the <code class="docutils literal notranslate"><span class="pre">clangd</span></code> language server or
+Microsoft’s C/C++ extension (<code class="docutils literal notranslate"><span class="pre">cpptools</span></code>), matched to the recipe’s real
+cross-compiler via the generated <code class="docutils literal notranslate"><span class="pre">compile_commands.json</span></code>. <code class="docutils literal notranslate"><span class="pre">clangd</span></code>
+is used automatically for recipes built with the LLVM/clang toolchain;
+other recipes default to <code class="docutils literal notranslate"><span class="pre">cpptools</span></code>, but can opt into <code class="docutils literal notranslate"><span class="pre">clangd</span></code> too
+by setting the recipe’s <code class="docutils literal notranslate"><span class="pre">IDE_SDK_INTELLISENSE</span></code> variable to “clangd”.
+When <code class="docutils literal notranslate"><span class="pre">clangd</span></code> is used and the recipe’s source tree contains a
+<code class="docutils literal notranslate"><span class="pre">.clang-format</span></code> file, <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> also configures VSCode to
+format C/C++ files with <code class="docutils literal notranslate"><span class="pre">clangd</span></code> on save, honoring that style file.</p></li>
+<li><p>For the deployment to the target device, just press <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">p</span></code>,
+type <code class="docutils literal notranslate"><span class="pre">task</span></code>.  Select <code class="docutils literal notranslate"><span class="pre">install</span> <span class="pre">&amp;&amp;</span> <span class="pre">deploy-target</span></code>. This runs only
+<a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-install"><span class="std std-ref">do_install</span></a> through BitBake, so that the build results
+produced by the IDE are kept, and then deploys its output.</p>
+<p>By default, every file installed by the recipe is deployed (except
+files that only end up in a <code class="docutils literal notranslate"><span class="pre">-staticdev</span></code>, <code class="docutils literal notranslate"><span class="pre">-dbg</span></code> or <code class="docutils literal notranslate"><span class="pre">-src</span></code>
+package, which are not useful on a live target). Use the <code class="docutils literal notranslate"><span class="pre">--package</span></code>
+and/or <code class="docutils literal notranslate"><span class="pre">--file-glob</span></code> options of <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code>) to deploy only a subset of the installed
+files, for example <code class="docutils literal notranslate"><span class="pre">--package</span> <span class="pre">my-recipe-tests</span></code> or
+<code class="docutils literal notranslate"><span class="pre">--file-glob</span> <span class="pre">"/usr/bin/*"</span></code>. Both options may be given multiple times
+and combined, and may be prefixed with <code class="docutils literal notranslate"><span class="pre">RECIPE:</span></code> (e.g.
+<code class="docutils literal notranslate"><span class="pre">--package</span> <span class="pre">"RECIPE:,-doc"</span></code>) to scope the option to one of several
+recipes being processed by a single <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> invocation.</p>
+</li>
+<li><p>For remote debugging, switch to the debugging view by pressing the “play”
+button with the <code class="docutils literal notranslate"><span class="pre">bug</span> <span class="pre">icon</span></code> on the left side. This will provide a green
+play button with a drop-down list where a debug configuration can be
+selected.  After selecting one of the generated configurations, press the
+“play” button.</p>
+<p>Starting a remote debugging session automatically initiates the
+deployment to the target device. If this is not desired, the
+<code class="docutils literal notranslate"><span class="pre">"dependsOn":</span> <span class="pre">["install</span> <span class="pre">&amp;&amp;</span> <span class="pre">deploy-target...]</span></code> parameter of the tasks
+with <code class="docutils literal notranslate"><span class="pre">"label":</span> <span class="pre">"gdbserver</span> <span class="pre">start...</span></code> can be removed from the
+<code class="docutils literal notranslate"><span class="pre">tasks.json</span></code> file.</p>
+<p>VSCode supports GDB in many different setups and configurations for
+many different use cases. However, most of these have limitations for
+cross-development: they support only a few target architectures, or
+require a high performance target device. <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code>
+therefore uses the classic, generic setup: GDB on the development host
+and gdbserver on the target device.</p>
+<p>For recipes built with the LLVM/clang toolchain (<a class="reference internal" href="../ref-manual/variables.html#term-TOOLCHAIN"><span class="xref std std-term">TOOLCHAIN</span></a> set
+to “clang”), <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> automatically uses LLDB and
+<code class="docutils literal notranslate"><span class="pre">lldb-server</span></code> instead of GDB and <code class="docutils literal notranslate"><span class="pre">gdbserver</span></code>, with no extra
+command-line option needed. GDB and LLDB can be used side by side when
+several recipes using different toolchains are processed by the same
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span></code> invocation.</p>
+<p>Roughly summarized, this means:</p>
+<ul>
+<li><p>The binaries are copied via SSH to the remote target device by a
+script referred by <code class="docutils literal notranslate"><span class="pre">tasks.json</span></code>.</p></li>
+<li><p>gdbserver is started on the remote target device via SSH by a script
+referred by <code class="docutils literal notranslate"><span class="pre">tasks.json</span></code>.</p>
+<p>Changing the parameters that are passed to the debugging executable
+requires modifying the generated script. The script is located at
+<code class="docutils literal notranslate"><span class="pre">oe-scripts/gdbserver_*</span></code>. Defining the parameters in the <code class="docutils literal notranslate"><span class="pre">args</span></code>
+field in the <code class="docutils literal notranslate"><span class="pre">launch.json</span></code> file does not work.</p>
+</li>
+<li><p>VSCode connects to gdbserver as documented in
+<a class="reference external" href="https://code.visualstudio.com/docs/cpp/launch-json-reference#_remote-debugging-or-debugging-with-a-local-debugger-server">Remote debugging or debugging with a local debugger server</a>.</p></li>
+</ul>
+</li>
+<li><p>For a recipe whose binary is started by <code class="docutils literal notranslate"><span class="pre">systemd</span></code> or a SysV init
+script (i.e. it runs as a persistent service rather than being started
+directly by the debugger), an additional “Attach” debug configuration
+is generated alongside the regular one. Selecting it attaches the
+debugger to the already-running instance of the service on the target
+instead of starting a new one.</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Selecting the IDE"></a><section id="selecting-the-ide">
+<h4><span class="section-number">20.3.1.7 </span>Selecting the IDE<a class="headerlink" href="#selecting-the-ide" title="Link to this heading"></a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">--ide</span></code> option selects the IDE plugin. If it is omitted, VSCode is
+configured when the <code class="docutils literal notranslate"><span class="pre">code</span></code> executable is found in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, and no IDE
+(<code class="docutils literal notranslate"><span class="pre">--ide=none</span></code>) otherwise. The option can be given multiple times
+to configure several IDEs in one invocation, and <code class="docutils literal notranslate"><span class="pre">--ide=all</span></code> configures
+every supported IDE:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool ide-sdk my-recipe core-image-minimal --ide=code --ide=none
+$ devtool ide-sdk my-recipe core-image-minimal --ide=all
+</pre></div>
+</div>
+<p>Support for further IDEs is implemented as plugins, which optional layers
+can provide as well.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Debugging without an IDE"></a><section id="debugging-without-an-ide">
+<h4><span class="section-number">20.3.1.8 </span>Debugging without an IDE<a class="headerlink" href="#debugging-without-an-ide" title="Link to this heading"></a></h4>
+<p>Additionally <code class="docutils literal notranslate"><span class="pre">--ide=none</span></code> is supported. With the <code class="docutils literal notranslate"><span class="pre">none</span></code> IDE parameter,
+some generic configuration files like <code class="docutils literal notranslate"><span class="pre">gdbinit</span></code> files and some helper
+scripts starting gdbserver remotely on the target device as well as the GDB
+client on the host are generated.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Example: cmake-example walkthrough"></a><section id="example-cmake-example-walkthrough">
+<h4><span class="section-number">20.3.1.9 </span>Example: <code class="docutils literal notranslate"><span class="pre">cmake-example</span></code> walkthrough<a class="headerlink" href="#example-cmake-example-walkthrough" title="Link to this heading"></a></h4>
+<p>Here is a usage example for the <code class="docutils literal notranslate"><span class="pre">cmake-example</span></code> recipe from the
+<code class="docutils literal notranslate"><span class="pre">meta-selftest</span></code> layer which inherits <a class="reference internal" href="../ref-manual/classes.html#ref-classes-cmake-qemu"><span class="std std-ref">cmake-qemu</span></a>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>Create<span class="w"> </span>the<span class="w"> </span>SDK
+<span class="gp">$ </span>devtool<span class="w"> </span>modify<span class="w"> </span>cmake-example<span class="w"> </span>--debug-build
+<span class="gp">$ </span>devtool<span class="w"> </span>ide-sdk<span class="w"> </span>cmake-example<span class="w"> </span>core-image-minimal<span class="w"> </span>-c<span class="w"> </span>--ide<span class="o">=</span>none
+
+<span class="gp"># </span>Install<span class="w"> </span>the<span class="w"> </span>firmware<span class="w"> </span>on<span class="w"> </span>a<span class="w"> </span>target<span class="w"> </span>device<span class="w"> </span>or<span class="w"> </span>start<span class="w"> </span>QEMU
+<span class="gp">$ </span>runqemu
+
+<span class="gp"># </span>From<span class="w"> </span>exploring<span class="w"> </span>the<span class="w"> </span>workspace<span class="w"> </span>of<span class="w"> </span>cmake-example
+<span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>build/workspace/sources/cmake-example
+
+<span class="gp"># </span>Find<span class="w"> </span>cmake-native<span class="w"> </span>and<span class="w"> </span>save<span class="w"> </span>the<span class="w"> </span>path<span class="w"> </span>into<span class="w"> </span>a<span class="w"> </span>variable
+<span class="gp"># </span>Note:<span class="w"> </span>using<span class="w"> </span>just<span class="w"> </span>cmake<span class="w"> </span>instead<span class="w"> </span>of<span class="w"> </span><span class="nv">$CMAKE_NATIVE</span><span class="w"> </span>would<span class="w"> </span>work<span class="w"> </span><span class="k">in</span><span class="w"> </span>many<span class="w"> </span>cases
+<span class="gp">$ </span><span class="nv">CMAKE_NATIVE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.configurePresets[0] | "\(.cmakeExecutable)"'</span><span class="w"> </span>CMakeUserPresets.json<span class="k">)</span><span class="s2">"</span>
+
+<span class="gp"># </span>List<span class="w"> </span>available<span class="w"> </span>CMake<span class="w"> </span>presets
+<span class="gp">$ </span><span class="s2">"</span><span class="nv">$CMAKE_NATIVE</span><span class="s2">"</span><span class="w"> </span>--list-presets
+<span class="go">Available configure presets:</span>
+
+<span class="go">  "cmake-example-cortexa57" - cmake-example: cortexa57</span>
+
+<span class="gp"># </span>Re-compile<span class="w"> </span>the<span class="w"> </span>already<span class="w"> </span>compiled<span class="w"> </span>sources
+<span class="gp">$ </span><span class="s2">"</span><span class="nv">$CMAKE_NATIVE</span><span class="s2">"</span><span class="w"> </span>--build<span class="w"> </span>--preset<span class="w"> </span>cmake-example-cortexa57
+<span class="go">ninja: no work to do.</span>
+<span class="gp"># </span>Do<span class="w"> </span>a<span class="w"> </span>clean<span class="w"> </span>re-build
+<span class="gp">$ </span><span class="s2">"</span><span class="nv">$CMAKE_NATIVE</span><span class="s2">"</span><span class="w"> </span>--build<span class="w"> </span>--preset<span class="w"> </span>cmake-example-cortexa57<span class="w"> </span>--target<span class="w"> </span>clean
+<span class="go">[1/1] Cleaning all built files...</span>
+<span class="go">Cleaning... 8 files.</span>
+<span class="gp">$ </span><span class="s2">"</span><span class="nv">$CMAKE_NATIVE</span><span class="s2">"</span><span class="w"> </span>--build<span class="w"> </span>--preset<span class="w"> </span>cmake-example-cortexa57<span class="w"> </span>--target<span class="w"> </span>all
+<span class="go">[7/7] Linking CXX executable cmake-example</span>
+
+<span class="gp"># </span>Run<span class="w"> </span>the<span class="w"> </span>cross-compiled<span class="w"> </span>unit<span class="w"> </span>tests<span class="w"> </span>with<span class="w"> </span>QEMU<span class="w"> </span>user-mode
+<span class="gp">$ </span><span class="s2">"</span><span class="nv">$CMAKE_NATIVE</span><span class="s2">"</span><span class="w"> </span>--build<span class="w"> </span>--preset<span class="w"> </span>cmake-example-cortexa57<span class="w"> </span>--target<span class="w"> </span><span class="nb">test</span>
+<span class="go">[0/1] Running tests...</span>
+<span class="go">Test project .../build/tmp/work/cortexa57-poky-linux/cmake-example/1.0/cmake-example-1.0</span>
+<span class="go">    Start 1: test-cmake-example</span>
+<span class="go">1/1 Test #1: test-cmake-example ...............   Passed    0.03 sec</span>
+
+<span class="go">100% tests passed, 0 tests failed out of 1</span>
+
+<span class="go">Total Test time (real) =   0.03 sec</span>
+
+<span class="gp"># </span>Using<span class="w"> </span>CTest<span class="w"> </span>directly<span class="w"> </span>is<span class="w"> </span>possible<span class="w"> </span>as<span class="w"> </span>well
+<span class="gp">$ </span><span class="nv">CTEST_NATIVE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$CMAKE_NATIVE</span><span class="s2">"</span><span class="k">)</span><span class="s2">/ctest"</span>
+
+<span class="gp"># </span>List<span class="w"> </span>available<span class="w"> </span>CMake<span class="w"> </span>presets
+<span class="gp">$ </span><span class="s2">"</span><span class="nv">$CTEST_NATIVE</span><span class="s2">"</span><span class="w"> </span>--list-presets
+<span class="go">Available test presets:</span>
+
+<span class="go">  "cmake-example-cortexa57" - cmake-example: cortexa57</span>
+
+<span class="gp"># </span>Run<span class="w"> </span>the<span class="w"> </span>cross-compiled<span class="w"> </span>unit<span class="w"> </span>tests<span class="w"> </span>with<span class="w"> </span>QEMU<span class="w"> </span>user-mode
+<span class="gp">$ </span><span class="s2">"</span><span class="nv">$CTEST_NATIVE</span><span class="s2">"</span><span class="w"> </span>--preset<span class="w"> </span><span class="s2">"cmake-example-cortexa57"</span>
+<span class="go">Test project ...build/tmp/work/cortexa57-poky-linux/cmake-example/1.0/cmake-example-1.0</span>
+<span class="go">    Start 1: test-cmake-example</span>
+<span class="go">1/1 Test #1: test-cmake-example ...............   Passed    0.03 sec</span>
+
+<span class="go">100% tests passed, 0 tests failed out of 1</span>
+
+<span class="go">Total Test time (real) =   0.03 sec</span>
+
+<span class="gp"># </span>Deploy<span class="w"> </span>the<span class="w"> </span>new<span class="w"> </span>build<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>target<span class="w"> </span>device<span class="w"> </span><span class="o">(</span>default<span class="w"> </span>is<span class="w"> </span>QEMU<span class="w"> </span>at<span class="w"> </span><span class="m">192</span>.168.7.2<span class="o">)</span>
+<span class="gp">$ </span>oe-scripts/install_and_deploy_cmake-example-cortexa57
+
+<span class="gp"># </span>Start<span class="w"> </span>a<span class="w"> </span>remote<span class="w"> </span>debugging<span class="w"> </span>session<span class="w"> </span>with<span class="w"> </span>gdbserver<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>target<span class="w"> </span>and<span class="w"> </span>GDB<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>host
+<span class="gp">$ </span>oe-scripts/gdbserver_1234_usr-bin-cmake-example_m
+<span class="gp">$ </span>oe-scripts/gdb_1234_usr-bin-cmake-example
+<span class="gp gp-VirtualEnv">(gdb)</span> <span class="go">break main</span>
+<span class="gp gp-VirtualEnv">(gdb)</span> <span class="go">run</span>
+<span class="gp gp-VirtualEnv">(gdb)</span> <span class="go">step</span>
+<span class="gp gp-VirtualEnv">(gdb)</span> <span class="go">stepi</span>
+<span class="gp gp-VirtualEnv">(gdb)</span> <span class="go">continue</span>
+<span class="gp gp-VirtualEnv">(gdb)</span> <span class="go">quit</span>
+
+<span class="gp"># </span>Stop<span class="w"> </span>gdbserver<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>target<span class="w"> </span>device
+<span class="gp">$ </span>oe-scripts/gdbserver_1234_usr-bin-cmake-example_m<span class="w"> </span>stop
+</pre></div>
+</div>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Shared sysroots mode"></a><section id="shared-sysroots-mode">
+<h3><span class="section-number">20.3.2 </span>Shared sysroots mode<a class="headerlink" href="#shared-sysroots-mode" title="Link to this heading"></a></h3>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Concept"></a><section id="concept">
+<h4><span class="section-number">20.3.2.1 </span>Concept<a class="headerlink" href="#concept" title="Link to this heading"></a></h4>
+<p>For some recipes and use cases, modified mode’s full <code class="docutils literal notranslate"><span class="pre">devtool</span></code>/<code class="docutils literal notranslate"><span class="pre">bitbake</span></code>
+integration might not be suitable. To offer full feature parity with the
+SDK and the eSDK instead, <code class="docutils literal notranslate"><span class="pre">--mode=shared</span></code> bootstraps an SDK directly
+from the BitBake environment, offering the same Environment Setup script
+as described in <a class="reference internal" href="../sdk-manual/extensible.html#running-the-ext-sdk-env"><span class="std std-ref">Running the Extensible SDK Environment Setup Script</span></a>. The IDE is then configured
+to use the shared <a class="reference internal" href="../ref-manual/terms.html#term-Sysroot"><span class="xref std std-term">Sysroots</span></a> and tools from that SDK.
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span> <span class="pre">--mode=shared</span></code> is basically a wrapper around the setup
+of the extensible SDK as described in <a class="reference internal" href="../sdk-manual/extensible.html#setting-up-ext-sdk-in-build"><span class="std std-ref">Setting up the Extensible SDK environment directly in a Yocto build</span></a>.</p>
+<p>Shared mode can also be given an image recipe. The image is then built as
+part of the SDK, and IDE plugins can use it to generate image-based
+configurations, e.g. for debugging with the debug symbols and sources of the
+image’s <code class="docutils literal notranslate"><span class="pre">rootfs-dbg</span></code>. As in modified mode, <code class="docutils literal notranslate"><span class="pre">--nfs</span></code> exports the image’s
+root filesystem (see
+<a class="reference internal" href="#booting-the-target-from-an-nfs-exported-root-filesystem"><span class="std std-ref">Booting the target from an NFS-exported root filesystem</span></a>),
+which requires an image recipe:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>devtool<span class="w"> </span>ide-sdk<span class="w"> </span>--mode<span class="o">=</span>shared<span class="w"> </span>core-image-minimal<span class="w"> </span>--nfs<span class="o">=</span>rootfs-dbg<span class="w"> </span>--target<span class="w"> </span>root@192.168.7.2
+</pre></div>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Example"></a><section id="example">
+<h4><span class="section-number">20.3.2.2 </span>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h4>
+<p>Creating an SDK with shared <a class="reference internal" href="../ref-manual/terms.html#term-Sysroot"><span class="xref std std-term">Sysroots</span></a> that contains all the
+dependencies needed to work with <code class="docutils literal notranslate"><span class="pre">my-recipe</span></code> is possible with the following
+example command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool ide-sdk --mode=shared my-recipe
+</pre></div>
+</div>
+<p>For VSCode the cross-toolchain is exposed as a
+<a class="reference external" href="https://github.com/microsoft/vscode-cmake-tools/blob/390e3a0cd17f648cbfdaf8f2d4f56b8312428453/docs/kits.md">CMake kit</a>.
+CMake kits are defined in <code class="docutils literal notranslate"><span class="pre">~/.local/share/CMakeTools/cmake-tools-kits.json</span></code>.
+The following example shows how the cross-toolchain can be selected in
+VSCode. First of all we need a folder containing a CMake project.
+For this example, let’s create a CMake project and start VSCode:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ mkdir kit-test
+$ echo "project(foo VERSION 1.0)" &gt; kit-test/CMakeLists.txt
+$ code kit-test
+</pre></div>
+</div>
+<p>If there is a CMake project in the workspace, cross-compilation is
+supported:</p>
+<ul class="simple">
+<li><p>Press <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">P</span></code>, type <code class="docutils literal notranslate"><span class="pre">CMake:</span> <span class="pre">Scan</span> <span class="pre">for</span> <span class="pre">Kits</span></code></p></li>
+<li><p>Press <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">P</span></code>, type <code class="docutils literal notranslate"><span class="pre">CMake:</span> <span class="pre">Select</span> <span class="pre">a</span> <span class="pre">Kit</span></code></p></li>
+</ul>
+<p>Finally most of the features provided by CMake and the IDE should be
+available.</p>
+<p>Other IDEs than VSCode are supported as well. However,
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">ide-sdk</span> <span class="pre">--mode=shared</span> <span class="pre">--ide=none</span> <span class="pre">my-recipe</span></code> is currently
+just a simple wrapper for the setup of the extensible SDK, as described in
+<a class="reference internal" href="../sdk-manual/extensible.html#setting-up-ext-sdk-in-build"><span class="std std-ref">Setting up the Extensible SDK environment directly in a Yocto build</span></a>.</p>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Combining modified and shared mode"></a><section id="combining-modified-and-shared-mode">
+<h3><span class="section-number">20.3.3 </span>Combining modified and shared mode<a class="headerlink" href="#combining-modified-and-shared-mode" title="Link to this heading"></a></h3>
+<p>Modified mode configures the IDE for recipes in <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> state,
+while shared mode provides a standalone cross-toolchain and shared
+<a class="reference internal" href="../ref-manual/terms.html#term-Sysroot"><span class="xref std std-term">Sysroots</span></a> for working on other source code. Repeating the
+<code class="docutils literal notranslate"><span class="pre">--mode</span></code> option runs both workflows in a single invocation, so the image
+is built only once:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool modify my-recipe
+$ devtool ide-sdk --mode=modified --mode=shared my-recipe other-recipe core-image-minimal
+</pre></div>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">my-recipe</span></code> is in <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> state and gets its recipe-specific
+IDE configuration in its <code class="docutils literal notranslate"><span class="pre">devtool</span></code> workspace, as described in
+<a class="reference internal" href="#modified-mode"><span class="std std-ref">Modified mode</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">other-recipe</span></code> is not in <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> state. It is added to the
+shared sysroots,
+which provide the environment setup script to build other source code with
+the cross-toolchain, as described in
+<a class="reference internal" href="#shared-sysroots-mode"><span class="std std-ref">Shared sysroots mode</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">core-image-minimal</span></code> provides the root filesystem for the remote
+debugging of both. Its <code class="docutils literal notranslate"><span class="pre">rootfs-dbg</span></code> provides the debug symbols and
+sources, and <code class="docutils literal notranslate"><span class="pre">--nfs</span></code> can export its root filesystem for the target.</p></li>
+</ul>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--mode=modified</span></code> in the invocation, modified recipes are rejected,
+and without <code class="docutils literal notranslate"><span class="pre">--mode=shared</span></code> in the invocation, recipes that are not
+modified are rejected. If <code class="docutils literal notranslate"><span class="pre">--mode</span></code> is omitted, modified mode is used.</p>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Use devtool upgrade to Create a Version of the Recipe that Supports a Newer Version of the Software"></a><section id="use-devtool-upgrade-to-create-a-version-of-the-recipe-that-supports-a-newer-version-of-the-software">
+<h2><span class="section-number">20.4 </span>Use <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code> to Create a Version of the Recipe that Supports a Newer Version of the Software<a class="headerlink" href="#use-devtool-upgrade-to-create-a-version-of-the-recipe-that-supports-a-newer-version-of-the-software" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code> command upgrades an existing recipe to that of a
+more up-to-date version found upstream. Throughout the life of software,
+recipes continually undergo version upgrades by their upstream
+publishers. You can use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code> workflow to make sure
+your recipes you are using for builds are up-to-date with their upstream
+counterparts.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Several methods exist by which you can upgrade recipes —
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code> happens to be one. You can read about all the methods by
+which you can upgrade recipes in the
+<a class="reference internal" href="upgrading-recipes.html#upgrading-recipes"><span class="std std-ref">Upgrading Recipes</span></a> section of the Yocto
+Project Development Tasks Manual.</p>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code> command is flexible enough to allow you to specify
+source code revision and versioning schemes, extract code into or out of the
+<code class="docutils literal notranslate"><span class="pre">devtool</span></code> <a class="reference internal" href="../ref-manual/devtool-reference.html#devtool-the-workspace-layer-structure"><span class="std std-ref">The Workspace Layer Structure</span></a>, and work with any
+source file forms that the
+<a class="reference external" href="https://docs.yoctoproject.org/bitbake/2.20/bitbake-user-manual/bitbake-user-manual-fetching.html#fetchers" title="(in Bitbake Version: 2.20)"><span>Fetchers</span></a> support.</p>
+<p>The following diagram shows the common development flow used with the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code> command:</p>
+<figure class="align-center" id="id6">
+<a class="max-natural-size reference internal image-reference" href="../_images/devtool-upgrade-flow.svg"><img alt="../_images/devtool-upgrade-flow.svg" class="max-natural-size" src="../_images/devtool-upgrade-flow.svg" style="width: 100%;"/>
+</a>
+<figcaption>
+<p><span class="caption-text">Common development flow of <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code></span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><p><em>Initiate the Upgrade</em>: The top part of the flow shows the typical
+scenario by which you use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code> command. The
+following conditions exist:</p>
+<ul class="simple">
+<li><p>The recipe exists in a local layer external to the <code class="docutils literal notranslate"><span class="pre">devtool</span></code>
+workspace.</p></li>
+<li><p>The source files for the new release exist in the same location
+pointed to by <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a>
+in the recipe (e.g. a tarball with the new version number in the
+name, or as a different revision in the upstream Git repository).</p></li>
+</ul>
+<p>A common situation is where third-party software has undergone a
+revision so that it has been upgraded. The recipe you have access to
+is likely in your own layer. Thus, you need to upgrade the recipe to
+use the newer version of the software:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool upgrade -V version recipe
+</pre></div>
+</div>
+<p>By default, the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code> command extracts source
+code into the <code class="docutils literal notranslate"><span class="pre">sources</span></code> directory in the
+<a class="reference internal" href="../ref-manual/devtool-reference.html#devtool-the-workspace-layer-structure"><span class="std std-ref">The Workspace Layer Structure</span></a>.
+If you want the code extracted to any other location, you need to
+provide the <code class="docutils literal notranslate"><span class="pre">srctree</span></code> positional argument with the command as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool upgrade -V version recipe srctree
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In this example, the “-V” option specifies the new version. If you
+don’t use “-V”, the command upgrades the recipe to the latest
+version.</p>
+</div>
+<p>If the source files pointed to by the <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a> statement in the
+recipe are in a Git repository, you must provide the “-S” option and
+specify a revision for the software.</p>
+<p>Once <code class="docutils literal notranslate"><span class="pre">devtool</span></code> locates the recipe, it uses the <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a> variable
+to locate the source code and any local patch files from other
+developers. The result is that the command sets up the source code,
+the new version of the recipe, and an append file all within the
+workspace.</p>
+<p>Additionally, any non-patch local files (i.e. files referred to with
+<code class="docutils literal notranslate"><span class="pre">file://</span></code> entries in the recipe’s <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a> statement,
+excluding <code class="docutils literal notranslate"><span class="pre">*.patch</span></code> or <code class="docutils literal notranslate"><span class="pre">*.diff</span></code> files) only end up in the
+extracted source tree if the recipe sets <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">"${UNPACKDIR}"</span></code>. In
+that case, they are unpacked directly into the source tree at the
+same location as the upstream source, mixed in with the rest of the
+unpacked source with no separate area to identify them, so you need
+to check the recipe’s <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a> to tell which files came from
+local <code class="docutils literal notranslate"><span class="pre">file://</span></code> entries. You can edit them directly in the source
+tree, and any changes you make are incorporated into the build the
+next time you build the software just as are other changes you might
+have made to the upstream source.</p>
+<p>If instead <a class="reference internal" href="../ref-manual/variables.html#term-S"><span class="xref std std-term">S</span></a> is a subdirectory of <a class="reference internal" href="../ref-manual/variables.html#term-UNPACKDIR"><span class="xref std std-term">UNPACKDIR</span></a> (the
+traditional default, e.g. <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">"${UNPACKDIR}/${BP}"</span></code>), these local
+files are unpacked into <a class="reference internal" href="../ref-manual/variables.html#term-UNPACKDIR"><span class="xref std std-term">UNPACKDIR</span></a> but outside of <a class="reference internal" href="../ref-manual/variables.html#term-S"><span class="xref std std-term">S</span></a>,
+so they never end up in the source tree at all. They remain purely
+recipe-side, and are unpacked again into the recipe’s real
+<a class="reference internal" href="../ref-manual/variables.html#term-WORKDIR"><span class="xref std std-term">WORKDIR</span></a> on every subsequent build regardless of
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">upgrade</span></code>; edit them next to the recipe instead.</p>
+</li>
+<li><p><em>Resolve any Conflicts created by the Upgrade</em>: Conflicts could happen
+after upgrading the software to a new version. Conflicts occur
+if your recipe specifies some patch files in <a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a> that
+conflict with changes made in the new version of the software. For
+such cases, you need to resolve the conflicts by editing the source
+and following the normal <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rebase</span></code> conflict resolution process.</p>
+<p>Before moving onto the next step, be sure to resolve any such
+conflicts created through use of a newer or different version of the
+software.</p>
+</li>
+<li><p><em>Build the Recipe or Rebuild the Image</em>: The next step you take
+depends on what you are going to do with the new code.</p>
+<p>If you need to eventually move the build output to the target
+hardware, use the following <code class="docutils literal notranslate"><span class="pre">devtool</span></code> command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool build recipe
+</pre></div>
+</div>
+<p>On the other hand, if you want an image to contain the recipe’s
+packages from the workspace for immediate deployment onto a device
+(e.g. for testing purposes), you can use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build-image</span></code>
+command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool build-image image
+</pre></div>
+</div>
+</li>
+<li><p><em>Deploy the Build Output</em>: When you use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> command
+or <code class="docutils literal notranslate"><span class="pre">bitbake</span></code> to build your recipe, you probably want to see if the
+resulting build output works as expected on target hardware.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This step assumes you have a previously built image that is
+already either running in QEMU or running on actual hardware.
+Also, it is assumed that for deployment of the image to the
+target, SSH is installed in the image and if the image is running
+on real hardware that you have network access to and from your
+development machine.</p>
+</div>
+<p>You can deploy your build output to that target hardware by using the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool deploy-target recipe target
+</pre></div>
+</div>
+<p>The target is a live target machine running as an SSH server.
+Alternatively, <code class="docutils literal notranslate"><span class="pre">target</span></code> can be an absolute path to a local
+pseudo-managed rootfs directory, in which case the files are copied
+into it directly, without SSH.</p>
+<p>You can, of course, also deploy the image you build using the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build-image</span></code> command to actual hardware. However,
+<code class="docutils literal notranslate"><span class="pre">devtool</span></code> does not provide a specific command that allows you to do
+this.</p>
+</li>
+<li><p><em>Finish Your Work With the Recipe</em>: The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code> command
+creates any patches corresponding to commits in the local Git
+repository, moves the new recipe to a more permanent layer, and then
+resets the recipe so that the recipe is built normally rather than
+from the workspace.</p>
+<p>If the recipe sets <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">=</span> <span class="pre">"${UNPACKDIR}"</span></code>, any changes you made
+directly to local files in the source tree are written back to the
+original files next to the recipe during the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code>
+command.</p>
+<p>If you specify a destination layer that is the same as the original
+source, then the old version of the recipe and associated files are
+removed prior to adding the new version:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool finish recipe layer
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any changes you want to turn into patches must be committed to the
+Git repository in the source tree.</p>
+</div>
+<p>As a final process of the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">finish</span></code> command, the state of
+the standard layers and the upstream source is restored so that you
+can build the recipe from those areas rather than the workspace.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">reset</span></code> command to put things back should you
+decide you do not want to proceed with your work. If you do use this
+command, realize that the source tree is preserved.</p>
+</div>
+</li>
+</ol>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/A Closer Look at devtool add"></a><section id="a-closer-look-at-devtool-add">
+<h2><span class="section-number">20.5 </span>A Closer Look at <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code><a class="headerlink" href="#a-closer-look-at-devtool-add" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command automatically creates a recipe based on the
+source tree you provide with the command. Currently, the command has
+support for the following:</p>
+<ul class="simple">
+<li><p>Autotools (<code class="docutils literal notranslate"><span class="pre">autoconf</span></code> and <code class="docutils literal notranslate"><span class="pre">automake</span></code>)</p></li>
+<li><p>CMake</p></li>
+<li><p>Scons</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">qmake</span></code></p></li>
+<li><p>Plain <code class="docutils literal notranslate"><span class="pre">Makefile</span></code></p></li>
+<li><p>Out-of-tree kernel module</p></li>
+<li><p>Binary package (i.e. “-b” option)</p></li>
+<li><p>Node.js module</p></li>
+<li><p>Python modules that use <code class="docutils literal notranslate"><span class="pre">setuptools</span></code> or <code class="docutils literal notranslate"><span class="pre">distutils</span></code></p></li>
+</ul>
+<p>Apart from binary packages, the determination of how a source tree
+should be treated is automatic based on the files present within that
+source tree. For example, if a <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> file is found, then
+the source tree is assumed to be using CMake and is treated accordingly.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In most cases, you need to edit the automatically generated recipe in
+order to make it build properly. Typically, you would go through
+several edit and build cycles until the recipe successfully builds.
+Once the recipe builds, you could use possible further iterations to
+test the recipe on the target device.</p>
+</div>
+<p>The remainder of this section covers specifics regarding how parts of
+the recipe are generated.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Name and Version"></a><section id="name-and-version">
+<h3><span class="section-number">20.5.1 </span>Name and Version<a class="headerlink" href="#name-and-version" title="Link to this heading"></a></h3>
+<p>If you do not specify a name and version on the command line,
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> uses various metadata within the source tree in an
+attempt to determine the name and version of the software being built.
+Based on what the tool determines, <code class="docutils literal notranslate"><span class="pre">devtool</span></code> sets the name of the
+created recipe file accordingly.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">devtool</span></code> cannot determine the name and version, the command prints
+an error. For such cases, you must re-run the command and provide the
+name and version, just the name, or just the version as part of the
+command line.</p>
+<p>Sometimes the name or version determined from the source tree might be
+incorrect. For such a case, you must reset the recipe:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool reset -n recipename
+</pre></div>
+</div>
+<p>After running the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">reset</span></code> command, you need to
+run <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> again and provide the name or the version.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Dependency Detection and Mapping"></a><section id="dependency-detection-and-mapping">
+<h3><span class="section-number">20.5.2 </span>Dependency Detection and Mapping<a class="headerlink" href="#dependency-detection-and-mapping" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command attempts to detect build-time dependencies and map
+them to other recipes in the system. During this mapping, the command fills in
+the names of those recipes as part of the <a class="reference internal" href="../ref-manual/variables.html#term-DEPENDS"><span class="xref std std-term">DEPENDS</span></a> variable within the
+recipe. If a dependency cannot be mapped, <code class="docutils literal notranslate"><span class="pre">devtool</span></code> places a comment
+in the recipe indicating such. The inability to map a dependency can
+result from naming not being recognized or because the dependency simply
+is not available. For cases where the dependency is not available, you
+must use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command to add an additional recipe that
+satisfies the dependency. Once you add that recipe, you need to update
+the <a class="reference internal" href="../ref-manual/variables.html#term-DEPENDS"><span class="xref std std-term">DEPENDS</span></a> variable in the original recipe to include the new
+recipe.</p>
+<p>If you need to add runtime dependencies, you can do so by adding the
+following to your recipe:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>RDEPENDS:${PN} += "dependency1 dependency2 ..."
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command often cannot distinguish between mandatory and
+optional dependencies. Consequently, some of the detected dependencies might
+in fact be optional. When in doubt, consult the documentation or the
+configure script for the software the recipe is building for further
+details. In some cases, you might find you can substitute the
+dependency with an option that disables the associated functionality
+passed to the configure script.</p>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/License Detection"></a><section id="license-detection">
+<h3><span class="section-number">20.5.3 </span>License Detection<a class="headerlink" href="#license-detection" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command attempts to determine if the software you are
+adding is able to be distributed under a common, open-source license. If
+so, the command sets the <a class="reference internal" href="../ref-manual/variables.html#term-LICENSE"><span class="xref std std-term">LICENSE</span></a> value accordingly.
+You should double-check the value added by the command against the
+documentation or source files for the software you are building and, if
+necessary, update that <a class="reference internal" href="../ref-manual/variables.html#term-LICENSE"><span class="xref std std-term">LICENSE</span></a> value.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command also sets the <a class="reference internal" href="../ref-manual/variables.html#term-LIC_FILES_CHKSUM"><span class="xref std std-term">LIC_FILES_CHKSUM</span></a>
+value to point to all files that appear to be license-related. Realize
+that license statements often appear in comments at the top of source
+files or within the documentation. In such cases, the command does not
+recognize those license statements. Consequently, you might need to
+amend the <a class="reference internal" href="../ref-manual/variables.html#term-LIC_FILES_CHKSUM"><span class="xref std std-term">LIC_FILES_CHKSUM</span></a> variable to point to one or more of those
+comments if present. Setting <a class="reference internal" href="../ref-manual/variables.html#term-LIC_FILES_CHKSUM"><span class="xref std std-term">LIC_FILES_CHKSUM</span></a> is particularly
+important for third-party software. The mechanism attempts to ensure
+correct licensing should you upgrade the recipe to a newer upstream
+version in future. Any change in licensing is detected and you receive
+an error prompting you to check the license text again.</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command cannot determine licensing information,
+<code class="docutils literal notranslate"><span class="pre">devtool</span></code> sets the <a class="reference internal" href="../ref-manual/variables.html#term-LICENSE"><span class="xref std std-term">LICENSE</span></a> value to “CLOSED” and leaves the
+<a class="reference internal" href="../ref-manual/variables.html#term-LIC_FILES_CHKSUM"><span class="xref std std-term">LIC_FILES_CHKSUM</span></a> value unset. This behavior allows you to continue
+with development even though the settings are unlikely to be correct in
+all cases. You should check the documentation or source files for the
+software you are building to determine the actual license.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Adding Makefile-Only Software"></a><section id="adding-makefile-only-software">
+<h3><span class="section-number">20.5.4 </span>Adding Makefile-Only Software<a class="headerlink" href="#adding-makefile-only-software" title="Link to this heading"></a></h3>
+<p>The use of Make by itself is very common in both proprietary and
+open-source software. Unfortunately, Makefiles are often not written
+with cross-compilation in mind. Thus, <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> often cannot do
+very much to ensure that these Makefiles build correctly. It is very
+common, for example, to explicitly call <code class="docutils literal notranslate"><span class="pre">gcc</span></code> instead of using the
+<a class="reference internal" href="../ref-manual/variables.html#term-CC"><span class="xref std std-term">CC</span></a> variable. Usually, in a
+cross-compilation environment, <code class="docutils literal notranslate"><span class="pre">gcc</span></code> is the compiler for the build
+host and the cross-compiler is named something similar to
+<code class="docutils literal notranslate"><span class="pre">arm-poky-linux-gnueabi-gcc</span></code> and might require arguments (e.g. to
+point to the associated sysroot for the target machine).</p>
+<p>When writing a recipe for Makefile-only software, keep the following in
+mind:</p>
+<ul>
+<li><p>You probably need to patch the Makefile to use variables instead of
+hardcoding tools within the toolchain such as <code class="docutils literal notranslate"><span class="pre">gcc</span></code> and <code class="docutils literal notranslate"><span class="pre">g++</span></code>.</p></li>
+<li><p>The environment in which Make runs is set up with various standard
+variables for compilation (e.g. <a class="reference internal" href="../ref-manual/variables.html#term-CC"><span class="xref std std-term">CC</span></a>, <a class="reference internal" href="../ref-manual/variables.html#term-CXX"><span class="xref std std-term">CXX</span></a>, and so forth) in a
+similar manner to the environment set up by an <a class="reference internal" href="../overview-manual/concepts.html#application-development-sdk"><span class="std std-ref">SDK</span></a>’s environment
+setup script. One easy way to see these variables is to run the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> command on the recipe and then look in
+<code class="docutils literal notranslate"><span class="pre">oe-logs/run.do_compile</span></code>. Towards the top of this file, there is
+a list of environment variables that are set. You can take
+advantage of these variables within the Makefile.</p></li>
+<li><p>If the Makefile sets a default for a variable using “=”, that default
+overrides the value set in the environment, which is usually not
+desirable. For this case, you can either patch the Makefile so it
+sets the default using the “?=” operator, or you can alternatively
+force the value on the <code class="docutils literal notranslate"><span class="pre">make</span></code> command line. To force the value on
+the command line, add the variable setting to
+<a class="reference internal" href="../ref-manual/variables.html#term-EXTRA_OEMAKE"><span class="xref std std-term">EXTRA_OEMAKE</span></a> or
+<a class="reference internal" href="../ref-manual/variables.html#term-PACKAGECONFIG_CONFARGS"><span class="xref std std-term">PACKAGECONFIG_CONFARGS</span></a>
+within the recipe. Here is an example using <a class="reference internal" href="../ref-manual/variables.html#term-EXTRA_OEMAKE"><span class="xref std std-term">EXTRA_OEMAKE</span></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">EXTRA_OEMAKE</span> <span class="o">+=</span> <span class="s2">"'CC=$</span><span class="si">{CC}</span><span class="s2">' 'CXX=$</span><span class="si">{CXX}</span><span class="s2">'"</span>
+</pre></div>
+</div>
+<p>In the above example,
+single quotes are used around the variable settings as the values are
+likely to contain spaces because required default options are passed
+to the compiler.</p>
+</li>
+<li><p>Hardcoding paths inside Makefiles is often problematic in a
+cross-compilation environment. This is particularly true because
+those hardcoded paths often point to locations on the build host and
+thus will either be read-only or will introduce contamination into
+the cross-compilation because they are specific to the build host
+rather than the target. Patching the Makefile to use prefix variables
+or other path variables is usually the way to handle this situation.</p></li>
+<li><p>Sometimes a Makefile runs target-specific commands such as
+<code class="docutils literal notranslate"><span class="pre">ldconfig</span></code>. For such cases, you might be able to apply patches that
+remove these commands from the Makefile.</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Adding Native Tools"></a><section id="adding-native-tools">
+<h3><span class="section-number">20.5.5 </span>Adding Native Tools<a class="headerlink" href="#adding-native-tools" title="Link to this heading"></a></h3>
+<p>Often, you need to build additional tools that run on the <a class="reference internal" href="../ref-manual/terms.html#term-Build-Host"><span class="xref std std-term">Build Host</span></a>
+as opposed to the target. You should indicate this requirement by using one of
+the following methods when you run <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code>:</p>
+<ul class="simple">
+<li><p>Specify the name of the recipe such that it ends with “-native”.
+Specifying the name like this produces a recipe that only builds for
+the build host.</p></li>
+<li><p>Specify the “–also-native” option with the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code>
+command. Specifying this option creates a recipe file that still
+builds for the target but also creates a variant with a “-native”
+suffix that builds for the build host.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you need to add a tool that is shipped as part of a source tree
+that builds code for the target, you can typically accomplish this by
+building the native and target parts separately rather than within
+the same compilation process. Realize though that with the
+“–also-native” option, you can add the tool using just one
+recipe file.</p>
+</div>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Adding Node.js Modules"></a><section id="adding-node-js-modules">
+<h3><span class="section-number">20.5.6 </span>Adding Node.js Modules<a class="headerlink" href="#adding-node-js-modules" title="Link to this heading"></a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The NPM fetcher is currently disabled due to security concerns. See
+<a class="extlink-bitbake_rev reference external" href="https://git.openembedded.org/bitbake/commit/?id=355cd226e0720a9ed7683bb01c8c0a58eee03664">355cd22</a> for more information.</p>
+</div>
+<p>You can use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command two different ways to add
+Node.js modules: through <code class="docutils literal notranslate"><span class="pre">npm</span></code> or from a repository or local source.</p>
+<p>Use the following form to add Node.js modules through <code class="docutils literal notranslate"><span class="pre">npm</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool add "npm://registry.npmjs.org;name=forever;version=0.15.1"
+</pre></div>
+</div>
+<p>The name and
+version parameters are mandatory. Lockdown and shrinkwrap files are
+generated and pointed to by the recipe in order to freeze the version
+that is fetched for the dependencies according to the first time. This
+also saves checksums that are verified on future fetches. Together,
+these behaviors ensure the reproducibility and integrity of the build.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>You must use quotes around the URL. <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> does not
+require the quotes, but the shell considers “;” as a splitter
+between multiple commands. Thus, without the quotes,
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> does not receive the other parts, which results in
+several “command not found” errors.</p></li>
+</ul>
+</div>
+<p>As mentioned earlier, you can also add Node.js modules directly from a
+repository or local source tree. To add modules this way, use
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> in the following form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool add https://github.com/diversario/node-ssdp
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">devtool</span></code> fetches the specified Git repository, detects the
+code as Node.js code, fetches dependencies using <code class="docutils literal notranslate"><span class="pre">npm</span></code>, and sets
+<a class="reference internal" href="../ref-manual/variables.html#term-SRC_URI"><span class="xref std std-term">SRC_URI</span></a> accordingly.</p>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Working With Recipes"></a><section id="working-with-recipes">
+<h2><span class="section-number">20.6 </span>Working With Recipes<a class="headerlink" href="#working-with-recipes" title="Link to this heading"></a></h2>
+<p>When building a recipe using the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> command, the typical
+build progresses as follows:</p>
+<ol class="arabic simple">
+<li><p>Fetch the source</p></li>
+<li><p>Unpack the source</p></li>
+<li><p>Configure the source</p></li>
+<li><p>Compile the source</p></li>
+<li><p>Install the build output</p></li>
+<li><p>Package the installed output</p></li>
+</ol>
+<p>For recipes in the workspace, fetching and unpacking is disabled as the
+source tree has already been prepared and is persistent. Each of these
+build steps is defined as a function (task), usually with a “do_” prefix
+(e.g. <a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-fetch"><span class="std std-ref">do_fetch</span></a>,
+<a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-unpack"><span class="std std-ref">do_unpack</span></a>, and so
+forth). These functions are typically shell scripts but can instead be
+written in Python.</p>
+<p>If you look at the contents of a recipe, you will see that the recipe
+does not include complete instructions for building the software.
+Instead, common functionality is encapsulated in classes inherited with
+the <code class="docutils literal notranslate"><span class="pre">inherit</span></code> directive. This technique leaves the recipe to describe
+just the things that are specific to the software being built. There is
+a <a class="reference internal" href="../ref-manual/classes.html#ref-classes-base"><span class="std std-ref">base</span></a> class that is implicitly inherited by all recipes
+and provides the functionality that most recipes typically need.</p>
+<p>The remainder of this section presents information useful when working
+with recipes.</p>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Finding Logs and Work Files"></a><section id="finding-logs-and-work-files">
+<h3><span class="section-number">20.6.1 </span>Finding Logs and Work Files<a class="headerlink" href="#finding-logs-and-work-files" title="Link to this heading"></a></h3>
+<p>After the first run of the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">build</span></code> command, recipes that were
+previously created using the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">add</span></code> command or whose sources
+were modified using the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">modify</span></code> command contain symbolic
+links created within the source tree:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">oe-logs</span></code>: This link points to the directory in which log files and
+run scripts for each build step are created.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">oe-workdir</span></code>: This link points to the temporary work area for the
+recipe. The following locations under <code class="docutils literal notranslate"><span class="pre">oe-workdir</span></code> are particularly
+useful:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">image/</span></code>: Contains all of the files installed during the
+<a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-install"><span class="std std-ref">do_install</span></a> stage.
+Within a recipe, this directory is referred to by the expression
+<code class="docutils literal notranslate"><span class="pre">${</span></code><a class="reference internal" href="../ref-manual/variables.html#term-D"><span class="xref std std-term">D</span></a><code class="docutils literal notranslate"><span class="pre">}</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sysroot-destdir/</span></code>: Contains a subset of files installed within
+<a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-install"><span class="std std-ref">do_install</span></a> that have been put into the shared sysroot. For
+more information, see the
+“<a class="reference internal" href="new-recipe.html#sharing-files-between-recipes"><span class="std std-ref">Sharing Files Between Recipes</span></a>” section.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">packages-split/</span></code>: Contains subdirectories for each package
+produced by the recipe. For more information, see the
+“<a class="reference internal" href="#packaging"><span class="std std-ref">Packaging</span></a>” section.</p></li>
+</ul>
+</li>
+</ul>
+<p>You can use these links to get more information on what is happening at
+each build step.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Setting Configure Arguments"></a><section id="setting-configure-arguments">
+<h3><span class="section-number">20.6.2 </span>Setting Configure Arguments<a class="headerlink" href="#setting-configure-arguments" title="Link to this heading"></a></h3>
+<p>If the software your recipe is building uses GNU autoconf, then a fixed
+set of arguments is passed to it to enable cross-compilation plus any
+extras specified by <a class="reference internal" href="../ref-manual/variables.html#term-EXTRA_OECONF"><span class="xref std std-term">EXTRA_OECONF</span></a> or <a class="reference internal" href="../ref-manual/variables.html#term-PACKAGECONFIG_CONFARGS"><span class="xref std std-term">PACKAGECONFIG_CONFARGS</span></a>
+set within the recipe. If you wish to pass additional options, add them
+to <a class="reference internal" href="../ref-manual/variables.html#term-EXTRA_OECONF"><span class="xref std std-term">EXTRA_OECONF</span></a> or <a class="reference internal" href="../ref-manual/variables.html#term-PACKAGECONFIG_CONFARGS"><span class="xref std std-term">PACKAGECONFIG_CONFARGS</span></a>. Other supported build
+tools have similar variables (e.g.  <a class="reference internal" href="../ref-manual/variables.html#term-EXTRA_OECMAKE"><span class="xref std std-term">EXTRA_OECMAKE</span></a> for CMake,
+<a class="reference internal" href="../ref-manual/variables.html#term-EXTRA_OESCONS"><span class="xref std std-term">EXTRA_OESCONS</span></a> for Scons, and so forth). If you need to pass anything on
+the <code class="docutils literal notranslate"><span class="pre">make</span></code> command line, you can use <a class="reference internal" href="../ref-manual/variables.html#term-EXTRA_OEMAKE"><span class="xref std std-term">EXTRA_OEMAKE</span></a> or the
+<a class="reference internal" href="../ref-manual/variables.html#term-PACKAGECONFIG_CONFARGS"><span class="xref std std-term">PACKAGECONFIG_CONFARGS</span></a> variables to do so.</p>
+<p>You can use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">configure-help</span></code> command to help you set the
+arguments listed in the previous paragraph. The command determines the
+exact options being passed, and shows them to you along with any custom
+arguments specified through <a class="reference internal" href="../ref-manual/variables.html#term-EXTRA_OECONF"><span class="xref std std-term">EXTRA_OECONF</span></a> or
+<a class="reference internal" href="../ref-manual/variables.html#term-PACKAGECONFIG_CONFARGS"><span class="xref std std-term">PACKAGECONFIG_CONFARGS</span></a>. If applicable, the command also shows you
+the output of the configure script’s “–help” option as a
+reference.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Sharing Files Between Recipes"></a><section id="sharing-files-between-recipes">
+<h3><span class="section-number">20.6.3 </span>Sharing Files Between Recipes<a class="headerlink" href="#sharing-files-between-recipes" title="Link to this heading"></a></h3>
+<p>Recipes often need to use files provided by other recipes on the
+<a class="reference internal" href="../ref-manual/terms.html#term-Build-Host"><span class="xref std std-term">Build Host</span></a>. For example,
+an application linking to a common library needs access to the library
+itself and its associated headers. The way this access is accomplished
+is through the <a class="reference internal" href="../ref-manual/terms.html#term-Sysroot"><span class="xref std std-term">Sysroot</span></a>. There is a sysroot for the target machine, and a
+sysroot for the build host.</p>
+<p>Recipes should never write files directly into the sysroot. Instead,
+files should be installed into standard locations during the
+<a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-install"><span class="std std-ref">do_install</span></a> task within the <code class="docutils literal notranslate"><span class="pre">${</span></code><a class="reference internal" href="../ref-manual/variables.html#term-D"><span class="xref std std-term">D</span></a><code class="docutils literal notranslate"><span class="pre">}</span></code> directory. A
+subset of these files automatically goes into the sysroot. The reason
+for this limitation is that almost all files that go into the sysroot
+are cataloged in manifests in order to ensure they can be removed later
+when a recipe is modified or removed. Thus, the sysroot is able to
+remain free from stale files.</p>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Packaging"></a><section id="packaging">
+<h3><span class="section-number">20.6.4 </span>Packaging<a class="headerlink" href="#packaging" title="Link to this heading"></a></h3>
+<p>If you examine how build output gets into the final image on
+the target device, it is important to understand packaging because the
+contents of the image are expressed in terms of packages and not
+recipes.</p>
+<p>During the <a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-package"><span class="std std-ref">do_package</span></a> task, files installed during the
+<a class="reference internal" href="../ref-manual/tasks.html#ref-tasks-install"><span class="std std-ref">do_install</span></a> task are split into one main package, which is almost
+always named the same as the recipe, and into several other packages. This
+separation exists because not all of those installed files are useful in every
+image. For example, you probably do not need any of the documentation installed
+in a production image. Consequently, for each recipe the documentation
+files are separated into a <code class="docutils literal notranslate"><span class="pre">-doc</span></code> package. Recipes that package
+software containing optional modules or plugins might undergo additional
+package splitting as well.</p>
+<p>After building a recipe, you can see where files have gone by looking in
+the <code class="docutils literal notranslate"><span class="pre">oe-workdir/packages-split</span></code> directory, which contains a
+subdirectory for each package. Apart from some advanced cases, the
+<a class="reference internal" href="../ref-manual/variables.html#term-PACKAGES"><span class="xref std std-term">PACKAGES</span></a> and <a class="reference internal" href="../ref-manual/variables.html#term-FILES"><span class="xref std std-term">FILES</span></a> variables controls
+splitting. The <a class="reference internal" href="../ref-manual/variables.html#term-PACKAGES"><span class="xref std std-term">PACKAGES</span></a> variable lists all of the packages to be
+produced, while the <a class="reference internal" href="../ref-manual/variables.html#term-FILES"><span class="xref std std-term">FILES</span></a> variable specifies which files to include
+in each package by using an override to specify the package. For
+example, <code class="docutils literal notranslate"><span class="pre">FILES:${PN}</span></code> specifies the files to go into the main package
+(i.e. the main package has the same name as the recipe and
+<code class="docutils literal notranslate"><span class="pre">${</span></code><a class="reference internal" href="../ref-manual/variables.html#term-PN"><span class="xref std std-term">PN</span></a><code class="docutils literal notranslate"><span class="pre">}</span></code> evaluates to the
+recipe name). The order of the <a class="reference internal" href="../ref-manual/variables.html#term-PACKAGES"><span class="xref std std-term">PACKAGES</span></a> value is significant. For
+each installed file, the first package whose <a class="reference internal" href="../ref-manual/variables.html#term-FILES"><span class="xref std std-term">FILES</span></a> value matches the
+file is the package into which the file goes. Both the <a class="reference internal" href="../ref-manual/variables.html#term-PACKAGES"><span class="xref std std-term">PACKAGES</span></a> and
+<a class="reference internal" href="../ref-manual/variables.html#term-FILES"><span class="xref std std-term">FILES</span></a> variables have default values. Consequently, you might find
+you do not even need to set these variables in your recipe unless the
+software the recipe is building installs files into non-standard
+locations.</p>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Restoring the Target Device to its Original State"></a><section id="restoring-the-target-device-to-its-original-state">
+<h2><span class="section-number">20.7 </span>Restoring the Target Device to its Original State<a class="headerlink" href="#restoring-the-target-device-to-its-original-state" title="Link to this heading"></a></h2>
+<p>If you use the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> command to write a recipe’s
+build output to the target, and you are working on an existing component
+of the system, then you might find yourself in a situation where you
+need to restore the original files that existed prior to running the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> command. Because the <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code>
+command backs up any files it overwrites, you can use the
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">undeploy-target</span></code> command to restore those files and remove
+any other files the recipe deployed. Consider the following example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool undeploy-target lighttpd root@192.168.7.2
+</pre></div>
+</div>
+<p>If you have deployed
+multiple applications, you can remove them all using the “-a” option
+thus restoring the target device to its original state:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ devtool undeploy-target -a root@192.168.7.2
+</pre></div>
+</div>
+<p>Information about files deployed to
+the target as well as any backed up files are stored on the target
+itself. This storage, of course, requires some additional space on the
+target machine.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> and <code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">undeploy-target</span></code> commands do
+not currently interact with any package management system on the target
+device (e.g. RPM or OPKG). Consequently, you should not intermingle
+<code class="docutils literal notranslate"><span class="pre">devtool</span> <span class="pre">deploy-target</span></code> and package manager operations on the target
+device. Doing so could result in a conflicting set of files.</p>
+</div>
+</section>
+</section>
+</div>
+</div>
+<footer>
+<hr/>
+<div role="contentinfo">
+<p> A Linux Foundation Collaborative Project.
+        <br/> All Rights Reserved. Linux Foundation® and Yocto Project® are registered trademarks of the Linux Foundation.
+        <br/>Linux® is a registered trademark of Linus Torvalds.
+        <br/>© Copyright 2010-2026, The Linux Foundation, CC-BY-SA-2.0-UK license
+        <br/>Last updated on Dec 12, 2026 from the <a href="https://git.yoctoproject.org/yocto-docs/">yocto-docs</a> git repository<span class="docs_meta_info_placeholder"></span>.
+    </p>
+</div>
+</footer>
+</div>
+</div>
+</section>
+</div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script>
+</body>
+</html>

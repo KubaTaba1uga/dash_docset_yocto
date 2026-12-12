@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+
+<html class="writer-html5" data-content_root="../" lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Release notes for Yocto-6.1.1 (Blacksail) — The Yocto Project ® 6.1-tip documentation</title>
+<link href="../_static/pygments.css?v=b86133f3" rel="stylesheet" type="text/css"/>
+<link href="../_static/css/theme.css?v=9edc463e" rel="stylesheet" type="text/css"/>
+<link href="../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme_overrides.css?v=92e8c2f6" rel="stylesheet" type="text/css"/>
+<link href="../_static/favicon.ico" rel="shortcut icon"/>
+<script src="../_static/jquery.js?v=5d32c60e"></script>
+<script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+<script src="../_static/documentation_options.js?v=e97a7e84"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=a56c686a"></script>
+<script src="../_static/switchers.js?v=155a7e33"></script>
+<script src="../_static/js/theme.js"></script>
+<link href="../genindex.html" rel="index" title="Index"/>
+<link href="../search.html" rel="search" title="Search"/>
+<link href="release-6.0.html" rel="next" title="Release 6.0 (wrynose)"/>
+<link href="migration-6.1.html" rel="prev" title="Migration notes for 6.1 (blacksail)"/>
+</head>
+<body class="wy-body-for-nav">
+<div id="outdated-warning" style="text-align: center; background-color: #FFBABA; color: #6A0E0E;">
+</div>
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href="../index.html">
+            The Yocto Project ®
+              <img alt="Logo" class="logo" src="../_static/YoctoProject_Logo_RGB.jpg"/>
+</a>
+<div role="search">
+<form action="../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="Search docs" type="text"/>
+<input name="check_keywords" type="hidden" value="yes"/>
+<input name="area" type="hidden" value="default"/>
+</form>
+</div>
+</div><div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<p class="caption" role="heading"><span class="caption-text">Introduction and Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../brief-yoctoprojectqs/index.html">Quick Build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../what-i-wish-id-known.html">What I wish I’d known about Yocto Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../transitioning-to-a-custom-environment.html">Transitioning to a custom environment for systems development</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview-manual/index.html">Overview and Concepts</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributor Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributor-guide/index.html">Contributor Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuals</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ref-manual/index.html">Reference Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bsp-manual/index.html">Board Support Package (BSP) Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dev-manual/index.html">Development Tasks Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel-dev/index.html">Linux Kernel Development Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security-manual/index.html">Security Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../profile-manual/index.html">Profile and Tracing Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sdk-manual/index.html">Application Development and SDKs Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../toaster-manual/index.html">Toaster Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../test-manual/index.html">Test Environment Manual</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bitbake.html">BitBake User Manual</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Security Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../security-reference/index.html">Yocto Project Security Reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Information</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Release Notes and Migration Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="migration-general.html">Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="release-6.1.html">Release 6.1 (blacksail)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="release-notes-6.1.html">Release notes for 6.1 (blacksail)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="migration-6.1.html">Migration notes for 6.1 (blacksail)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Release notes for Yocto-6.1.1 (Blacksail)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#security-fixes-in-yocto-6-1-1">Security Fixes in Yocto-6.1.1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fixes-in-yocto-6-1-1">Fixes in Yocto-6.1.1</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#bitbake">bitbake</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#oecore">oecore</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#meta-yocto">meta-yocto</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#yocto-docs">yocto-docs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#known-issues-in-yocto-6-1-1">Known Issues in Yocto-6.1.1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#contributors-to-yocto-6-1-1">Contributors to Yocto-6.1.1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repositories-downloads-for-yocto-6-1-1">Repositories / Downloads for Yocto-6.1.1</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="release-6.0.html">Release 6.0 (wrynose)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-5.3.html">Release 5.3 (whinlatter)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-5.2.html">Release 5.2 (walnascar)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-5.1.html">Release 5.1 (styhead)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-5.0.html">Release 5.0 (scarthgap)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-4.3.html">Release 4.3 (nanbield)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-4.2.html">Release 4.2 (mickledore)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-4.1.html">Release 4.1 (langdale)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-4.0.html">Release 4.0 (kirkstone)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-3.4.html">Release 3.4 (honister)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-3.3.html">Release 3.3 (hardknott)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-3.2.html">Release 3.2 (gatesgarth)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-3.1.html">Release 3.1 (dunfell)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-3.0.html">Release 3.0 (zeus)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.7.html">Release 2.7 (warrior)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.6.html">Release 2.6 (thud)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.5.html">Release 2.5 (sumo)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.4.html">Release 2.4 (rocko)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.3.html">Release 2.3 (pyro)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.2.html">Release 2.2 (morty)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.1.html">Release 2.1 (krogoth)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-2.0.html">Release 2.0 (jethro)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.8.html">Release 1.8 (fido)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.7.html">Release 1.7 (dizzy)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.6.html">Release 1.6 (daisy)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.5.html">Release 1.5 (dora)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.4.html">Release 1.4 (dylan)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="migration-1.3.html">Release 1.3 (danny)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Manuals</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html">Supported Release Manuals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../releases.html#outdated-release-manuals">Outdated Release Manuals</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Index</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation Downloads</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../downloads.html">Documentation Downloads</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Governance and History</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../governance/index.html">Governance and History</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift"><nav aria-label="Mobile navigation menu" class="wy-nav-top">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="../index.html">The Yocto Project ®</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content">
+<div aria-label="Page navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li>
+<span class="doctype_switcher_placeholder">single</span>
+<span class="version_switcher_placeholder">6.1-tip</span>
+</li>
+<li> »</li>
+<li><a href="index.html">Release Information</a> »</li>
+<li><a href="release-6.1.html">Release 6.1 (blacksail)</a> »</li>
+<li>Release notes for Yocto-6.1.1 (Blacksail)</li>
+<li class="wy-breadcrumbs-aside">
+<a href="../_sources/migration-guides/release-notes-6.1.1.rst.txt" rel="nofollow"> View page source</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div itemprop="articleBody">
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Release notes for Yocto-6.1.1 (Blacksail)"></a><section id="release-notes-for-yocto-6-1-1-blacksail">
+<h1>Release notes for Yocto-6.1.1 (Blacksail)<a class="headerlink" href="#release-notes-for-yocto-6-1-1-blacksail" title="Link to this heading"></a></h1>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Security Fixes in Yocto-6.1.1"></a><section id="security-fixes-in-yocto-6-1-1">
+<h2>Security Fixes in Yocto-6.1.1<a class="headerlink" href="#security-fixes-in-yocto-6-1-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>alsa-lib: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-90781">CVE-2026-90781</a></p></li>
+<li><p>bind: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-19630">CVE-2026-19630</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94300">CVE-2026-94300</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-96888">CVE-2026-96888</a> and
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97313">CVE-2026-97313</a></p></li>
+<li><p>bison: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-56390">CVE-2026-56390</a></p></li>
+<li><p>boost: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2023-34399">CVE-2023-34399</a></p></li>
+<li><p>cups: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2025-55480">CVE-2025-55480</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-61702">CVE-2026-61702</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-87875">CVE-2026-87875</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-87876">CVE-2026-87876</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-55453">CVE-2026-55453</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-55467">CVE-2026-55467</a> and
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-105326">CVE-2026-105326</a></p></li>
+<li><p>curl: fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-92388">CVE-2026-92388</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-92389">CVE-2026-92389</a></p></li>
+<li><p>expat: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-77214">CVE-2026-77214</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-102633">CVE-2026-102633</a></p></li>
+<li><p>gcc: Fix for <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-102010">CVE-2026-102010</a></p></li>
+<li><p>glibc: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-8674">CVE-2026-8674</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-18374">CVE-2026-18374</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-86805">CVE-2026-86805</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-89092">CVE-2026-89092</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-95818">CVE-2026-95818</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97399">CVE-2026-97399</a></p></li>
+<li><p>go: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-56857">CVE-2026-56857</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-56866">CVE-2026-56866</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78659">CVE-2026-78659</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78660">CVE-2026-78660</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78663">CVE-2026-78663</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78667">CVE-2026-78667</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-78669">CVE-2026-78669</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94439">CVE-2026-94439</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94440">CVE-2026-94440</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94444">CVE-2026-94444</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94447">CVE-2026-94447</a>,
+<a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-94448">CVE-2026-94448</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97030">CVE-2026-97030</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97031">CVE-2026-97031</a>, <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97032">CVE-2026-97032</a>
+and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-111943">CVE-2026-111943</a></p></li>
+<li><p>libpng: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-46675">CVE-2026-46675</a></p></li>
+<li><p>nasm: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-6067">CVE-2026-6067</a></p></li>
+<li><p>openssh: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-123158">CVE-2026-123158</a></p></li>
+<li><p>popt: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-18739">CVE-2026-18739</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-18743">CVE-2026-18743</a></p></li>
+<li><p>python3-mako: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-102991">CVE-2026-102991</a></p></li>
+<li><p>python3: Fix <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-114583">CVE-2026-114583</a> and <a class="extlink-cve_nist reference external" href="https://nvd.nist.gov/vuln/detail/CVE-2026-115557">CVE-2026-115557</a></p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Fixes in Yocto-6.1.1"></a><section id="fixes-in-yocto-6-1-1">
+<h2>Fixes in Yocto-6.1.1<a class="headerlink" href="#fixes-in-yocto-6-1-1" title="Link to this heading"></a></h2>
+</section>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/bitbake"></a><section id="bitbake">
+<h1>bitbake<a class="headerlink" href="#bitbake" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>server/process: Fix lock owner prefix check during shutdown</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/oecore"></a><section id="oecore">
+<h1>oecore<a class="headerlink" href="#oecore" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>README: Add blacksail subject-prefix to git-send-email suggestion</p></li>
+<li><p>archiver.bbclass: fix format string argument mismatch in fatal message</p></li>
+<li><p>b4-config: add send-prefixes for blacksail</p></li>
+<li><p>barebox: inherit upstream-stable-release-point</p></li>
+<li><p>bind: upgrade to 9.20.30</p></li>
+<li><p>bluez5: fix obexd/pbap u128_to_string skipping data[4]</p></li>
+<li><p>build-appliance-image: Update to blacksail head revisions</p></li>
+<li><p>ca-certificates: Disable compromised CA certificates</p></li>
+<li><p>cups: upgrade to 2.4.20</p></li>
+<li><p>devtool: ide-sdk: honor XDG_DATA_HOME for the CMake kits</p></li>
+<li><p>elfutils: fix handling of DWARF5 compilation units</p></li>
+<li><p>erofs-utils: Make reproducible for different <a class="reference internal" href="../ref-manual/variables.html#term-BUILD_ARCH"><span class="xref std std-term">BUILD_ARCH</span></a></p></li>
+<li><p>glibc: stable 2.44 branch updates to 34106fee69</p></li>
+<li><p>go: skip internal/cgrouptest when cpu.max is not available</p></li>
+<li><p>go: upgrade to 1.27.3</p></li>
+<li><p>gstreamer1.0-plugins-bad: use gtk+3 dependency name</p></li>
+<li><p>insane: fix unimplemented-ptest error handling</p></li>
+<li><p>kea: Upgrade to 3.2.1</p></li>
+<li><p>kernel-fit-image: add FIT_LOADABLE_* variables to do_compile vardeps</p></li>
+<li><p>lib/oe/recipeutils: honor stable_upgrade for <a class="reference internal" href="../ref-manual/variables.html#term-UPSTREAM_CHECK_COMMITS"><span class="xref std std-term">UPSTREAM_CHECK_COMMITS</span></a> recipes</p></li>
+<li><p>libfyaml: Detect the need for libatomic at configure time</p></li>
+<li><p>libfyaml: Link with libatomic on targets lacking 64-bit atomics</p></li>
+<li><p>libical: upgrade to 4.0.7</p></li>
+<li><p>libpcre2: Remove testoutput3C file</p></li>
+<li><p>libpcre2: upgrade to 10.49</p></li>
+<li><p>libpcre2-ptest: add testoutput3C for locale variant</p></li>
+<li><p>libpng: upgrade to 1.6.59</p></li>
+<li><p>linux-yocto/6.18: aufs: refresh to upstream aufs6.18</p></li>
+<li><p>linux-yocto/6.18: update to v6.18.59</p></li>
+<li><p>linux-yocto/7.2: aufs: refresh to upstream aufs7.2</p></li>
+<li><p>linux-yocto/7.2: update to v7.2.13</p></li>
+<li><p>linux-yocto/7.2: yaffs2: backport upstream fixes and restore remount handling</p></li>
+<li><p>lttng-tools: skip kernel cases when kernel tests are disabled</p></li>
+<li><p>oe-selftest: devtool: do not add ide-sdk test kits to the user’s CMake kits</p></li>
+<li><p>oe-selftest: devtool: retry lldb batch on handshake timeout</p></li>
+<li><p>oe.patch: fix Git note identity in commitIgnored</p></li>
+<li><p>oe/reproducible: exclude __CACHED_SOURCE_DATE_EPOCH from task hash</p></li>
+<li><p>opensbi: Fix build with clang 23</p></li>
+<li><p>opkg: take the default architecture from the target CPU</p></li>
+<li><p>opkg: update Upstream-Status for a merged patch</p></li>
+<li><p>packagegroup-core-tools-testapps: Ignore gst-examples for rv32</p></li>
+<li><p>perlcross: Upgrade 1.6.4 -&gt; 1.6.5</p></li>
+<li><p>perlcross: drop redundant LDFLAGS-when-linking-libperl patch</p></li>
+<li><p>piglit: Fix build with glibc 2.43+ and clang</p></li>
+<li><p>piglit: fix build with Python 3.14.9</p></li>
+<li><p>populate_sdk_ext: Fix locale error handling in SDK</p></li>
+<li><p>pseudo: Upgrade to 1.9.12+git (e627b0dcb6…)</p></li>
+<li><p>python3: Fix build arch reproducibility issues</p></li>
+<li><p>python3: ptest: skip flaky test_shutdown_no_wait_max_tasks_gh119592</p></li>
+<li><p>python3: skip test.test_readline.TestHistoryManipulation on musl</p></li>
+<li><p>python3: upgrade to 3.14.10</p></li>
+<li><p>python3-babel: Add python3-zoneinfo to <a class="reference internal" href="../ref-manual/variables.html#term-RDEPENDS"><span class="xref std std-term">RDEPENDS</span></a></p></li>
+<li><p>python3-certifi: upgrade to 2026.10.19</p></li>
+<li><p>python3-click: depend on python3-shell for shlex</p></li>
+<li><p>python3-hypothesis: upgrade to 6.168.3</p></li>
+<li><p>python3-mako: upgrade to 1.4.3</p></li>
+<li><p>python3-numpy: call libm for ceil/floor/trunc on riscv64</p></li>
+<li><p>python3-pip: upgrade to 26.2.2</p></li>
+<li><p>python3-pyelftools: add missing runtime dependencies</p></li>
+<li><p>python3-pytz: upgrade to 2026.4</p></li>
+<li><p>python3-sphinx: Add python3-compile to <a class="reference internal" href="../ref-manual/variables.html#term-RDEPENDS"><span class="xref std std-term">RDEPENDS</span></a></p></li>
+<li><p>python3-sphinxcontrib-applehelp: Add missing runtime dependencies</p></li>
+<li><p>python3targetconfig: Do not add the current directory to PYTHONPATH</p></li>
+<li><p>recipes-support/gnutls: disable slow tests for RISCV64</p></li>
+<li><p>rust-common: Use 64-bit time_t libc layouts for riscv32 musl</p></li>
+<li><p>scripts/install-buildtools: Update default to 6.1</p></li>
+<li><p>spdx_common: fix source inclusion with externalsrc</p></li>
+<li><p>sqlite3: Fix host include path leaking in with readline/editline</p></li>
+<li><p>sstatesig: write locked-sigs.inc atomically</p></li>
+<li><p>strace: skip qual_fault-syscall.test on riscv64</p></li>
+<li><p>stress-ng: Inherit pkgconfig</p></li>
+<li><p>systemd: add iproute2-devlink runtime dependency to udev</p></li>
+<li><p>systemd: create the clock group for udev</p></li>
+<li><p>systemd: merge group members from /etc/group and nss-systemd</p></li>
+<li><p>tcl, tcl8: set override-specific ptest skips in SKIPPED_TESTS</p></li>
+<li><p>tcl, tcl8: skip binary-40.3 on RISC-V</p></li>
+<li><p>tcl: skip timing-sensitive clock tests</p></li>
+<li><p>tzdata/tzcode-native: upgrade to 2026e</p></li>
+<li><p>util-linux: update flock test patch Upstream-Status to Backport</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/meta-yocto"></a><section id="meta-yocto">
+<h1>meta-yocto<a class="headerlink" href="#meta-yocto" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>Fix <a class="reference internal" href="../ref-manual/variables.html#term-LICENSE"><span class="xref std std-term">LICENSE</span></a> file and licensing</p></li>
+<li><p>poky.conf: Bump version for 6.1.1 release</p></li>
+<li><p>yocto-bsps: update to v6.18.59</p></li>
+<li><p>yocto-bsps: update to v7.2.13</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/yocto-docs"></a><section id="yocto-docs">
+<h1>yocto-docs<a class="headerlink" href="#yocto-docs" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p>AGENTS.md: add file</p></li>
+<li><p>AGENTS.md: tell the agent about conventions and standards</p></li>
+<li><p>contributor-guide: Adopt new AI-Assisted Contribution Policy</p></li>
+<li><p>dev-manual/devtool: add diagrams for the ide-sdk workflow and architecture</p></li>
+<li><p>dev-manual/devtool: convert add/modify/upgrade flow diagrams to Mermaid</p></li>
+<li><p>dev-manual/devtool: fix non-patch local file handling docs</p></li>
+<li><p>dev-manual/devtool: update devtool ide-sdk section for recent features</p></li>
+<li><p>dev-manual: correct directory name for oe-core wic files</p></li>
+<li><p>dev-manual: indent a list continuation so the code block ends</p></li>
+<li><p>dev-manual: update pre-release recipes section, drop ref to “irssi”</p></li>
+<li><p>dev-manual: update recommendations for build system</p></li>
+<li><p>docs-wide: convert diagrams that use Nimbus Roman to use Nimbus Sans</p></li>
+<li><p>docs-wide: recommend a minimum of 16 CPU cores</p></li>
+<li><p>governance: Add start of project history and leadership sections</p></li>
+<li><p>migration-guide: add release notes for 5.0.21 6.0.4</p></li>
+<li><p>migration-guides/release-notes-6.1.rst: add latest changes</p></li>
+<li><p>migration-guides/release-notes-6.1.rst: add recipe upgrades</p></li>
+<li><p>migration-guides/release-notes-6.1.rst: update contributors</p></li>
+<li><p>migration-guides/release-notes-6.1.rst: add CVE fixes</p></li>
+<li><p>ref-manual/faq: Add entry about emails on patch merging</p></li>
+<li><p>ref-manual/faq: Add entry about github pull requests</p></li>
+<li><p>ref-manual/release-process.rst: add textual legend</p></li>
+<li><p>ref-manual/svg/releases.svg: update diagram</p></li>
+<li><p>ref-manual: drop “partition” as a wic kickstart command</p></li>
+<li><p>release-notes-6.1: update Downloads section</p></li>
+<li><p>standards.md: recommend Nimbus Sans instead of Nimbus Roman</p></li>
+<li><p>standards.md: update our admonitions encouraged usage</p></li>
+<li><p>theme_overrides.css: rework admonition colors</p></li>
+</ul>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Known Issues in Yocto-6.1.1"></a><section id="known-issues-in-yocto-6-1-1">
+<h2>Known Issues in Yocto-6.1.1<a class="headerlink" href="#known-issues-in-yocto-6-1-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>N/A</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Contributors to Yocto-6.1.1"></a><section id="contributors-to-yocto-6-1-1">
+<h2>Contributors to Yocto-6.1.1<a class="headerlink" href="#contributors-to-yocto-6-1-1" title="Link to this heading"></a></h2>
+<p>Thanks to the following people who contributed to this release:</p>
+<ul class="simple">
+<li><p>Adarsh Jagadish Kamini</p></li>
+<li><p>Adrian Freihofer</p></li>
+<li><p>Ankur Tyagi</p></li>
+<li><p>Antonin Godard</p></li>
+<li><p>Bhavikkumar Girishbhai Ronvelia</p></li>
+<li><p>Bruce Ashfield</p></li>
+<li><p>Daniel Turull</p></li>
+<li><p>Darsh Kelaiya</p></li>
+<li><p>Francesco Valla</p></li>
+<li><p>Frieder Schrempf</p></li>
+<li><p>Hemanth Kumar M D</p></li>
+<li><p>Jaipaul Cheernam</p></li>
+<li><p>Jinwang Li</p></li>
+<li><p>João Marcos Costa</p></li>
+<li><p>Khem Raj</p></li>
+<li><p>Kris Gavvala</p></li>
+<li><p>Lee Chee Yang</p></li>
+<li><p>Luca Boccassi</p></li>
+<li><p>Lucas Stach</p></li>
+<li><p>Martin Hundebøll</p></li>
+<li><p>Mathieu Dubois-Briand</p></li>
+<li><p>Maxin John</p></li>
+<li><p>OOHehir</p></li>
+<li><p>Owen O’Hehir</p></li>
+<li><p>Paul Barker</p></li>
+<li><p>Peter Kjellerstedt</p></li>
+<li><p>Peter Marko</p></li>
+<li><p>Pratik Farkase</p></li>
+<li><p>Reda Maher</p></li>
+<li><p>Ricardo Salveti</p></li>
+<li><p>Richard Purdie</p></li>
+<li><p>Robert P. J. Day</p></li>
+<li><p>Ross Burton</p></li>
+<li><p>Roy Cohen</p></li>
+<li><p>Shantanu Majumdar</p></li>
+<li><p>Sunil Dora</p></li>
+<li><p>Theo Gaige (Schneider Electric)</p></li>
+<li><p>Trevor Woerner</p></li>
+<li><p>Yoann Congal</p></li>
+<li><p>Yogita Urade</p></li>
+</ul>
+</section>
+<a class="dashAnchor" name="//apple_ref/cpp/Section/Repositories / Downloads for Yocto-6.1.1"></a><section id="repositories-downloads-for-yocto-6-1-1">
+<h2>Repositories / Downloads for Yocto-6.1.1<a class="headerlink" href="#repositories-downloads-for-yocto-6-1-1" title="Link to this heading"></a></h2>
+<p>yocto-docs</p>
+<ul class="simple">
+<li><p>Repository Location: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/yocto-docs">https://git.yoctoproject.org/yocto-docs</a></p></li>
+<li><p>Branch: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/yocto-docs/log/?h=blacksail">blacksail</a></p></li>
+<li><p>Tag:  <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/yocto-docs/log/?h=yocto-6.1.1">yocto-6.1.1</a></p></li>
+<li><p>Git Revision: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/yocto-docs/commit/?id=28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc">28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc</a></p></li>
+<li><p>Release Artefact: yocto-docs-28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc</p></li>
+<li><p>sha: 193cdf17390a86e2fa958a30ad7c22b76d7106a1c7c71d0896b0de4ff797903b</p></li>
+<li><p>Download Locations:
+<a class="reference external" href="https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/yocto-docs-28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc.tar.bz2">https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/yocto-docs-28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc.tar.bz2</a>
+<a class="reference external" href="https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/yocto-docs-28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc.tar.bz2">https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/yocto-docs-28a708ecb3c2ce1669094f9f4c1bdcbc28438bcc.tar.bz2</a></p></li>
+</ul>
+<p>openembedded-core</p>
+<ul class="simple">
+<li><p>Repository Location: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/openembedded-core">https://git.openembedded.org/openembedded-core</a></p></li>
+<li><p>Branch: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/openembedded-core/log/?h=blacksail">blacksail</a></p></li>
+<li><p>Tag:  <a class="extlink-oe_git reference external" href="https://git.openembedded.org/openembedded-core/log/?h=yocto-6.1.1">yocto-6.1.1</a></p></li>
+<li><p>Git Revision: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/openembedded-core/commit/?id=5b458838c126051c884c8cb5225c7265d1483ea6">5b458838c126051c884c8cb5225c7265d1483ea6</a></p></li>
+<li><p>Release Artefact: oecore-5b458838c126051c884c8cb5225c7265d1483ea6</p></li>
+<li><p>sha: 2a0337e5cf600797a13a0c65fdac60fba13f3ac4079b638505b7e7669033fb3a</p></li>
+<li><p>Download Locations:
+<a class="reference external" href="https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/oecore-5b458838c126051c884c8cb5225c7265d1483ea6.tar.bz2">https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/oecore-5b458838c126051c884c8cb5225c7265d1483ea6.tar.bz2</a>
+<a class="reference external" href="https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/oecore-5b458838c126051c884c8cb5225c7265d1483ea6.tar.bz2">https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/oecore-5b458838c126051c884c8cb5225c7265d1483ea6.tar.bz2</a></p></li>
+</ul>
+<p>meta-yocto</p>
+<ul class="simple">
+<li><p>Repository Location: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/meta-yocto">https://git.yoctoproject.org/meta-yocto</a></p></li>
+<li><p>Branch: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/meta-yocto/log/?h=blacksail">blacksail</a></p></li>
+<li><p>Tag:  <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/meta-yocto/log/?h=yocto-6.1.1">yocto-6.1.1</a></p></li>
+<li><p>Git Revision: <a class="extlink-yocto_git reference external" href="https://git.yoctoproject.org/meta-yocto/commit/?id=c5b4882e75c926e44e141efcdb7e3f75945389ab">c5b4882e75c926e44e141efcdb7e3f75945389ab</a></p></li>
+<li><p>Release Artefact: meta-yocto-c5b4882e75c926e44e141efcdb7e3f75945389ab</p></li>
+<li><p>sha: dfdd94054c4163fcdffe1fd039c3a1209ce513321f3be947373d547b4266e591</p></li>
+<li><p>Download Locations:
+<a class="reference external" href="https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/meta-yocto-c5b4882e75c926e44e141efcdb7e3f75945389ab.tar.bz2">https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/meta-yocto-c5b4882e75c926e44e141efcdb7e3f75945389ab.tar.bz2</a>
+<a class="reference external" href="https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/meta-yocto-c5b4882e75c926e44e141efcdb7e3f75945389ab.tar.bz2">https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/meta-yocto-c5b4882e75c926e44e141efcdb7e3f75945389ab.tar.bz2</a></p></li>
+</ul>
+<p>bitbake</p>
+<ul class="simple">
+<li><p>Repository Location: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/bitbake">https://git.openembedded.org/bitbake</a></p></li>
+<li><p>Branch: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/bitbake/log/?h=2.20">2.20</a></p></li>
+<li><p>Tag:  <a class="extlink-oe_git reference external" href="https://git.openembedded.org/bitbake/log/?h=yocto-6.1.1">yocto-6.1.1</a></p></li>
+<li><p>Git Revision: <a class="extlink-oe_git reference external" href="https://git.openembedded.org/bitbake/commit/?id=7f7ae8cd58993a389adbd130b07ea5de8415d2f9">7f7ae8cd58993a389adbd130b07ea5de8415d2f9</a></p></li>
+<li><p>Release Artefact: bitbake-7f7ae8cd58993a389adbd130b07ea5de8415d2f9</p></li>
+<li><p>sha: d750c26845ced45de63226192302d18d97f27028cefbe1a59b0c62b8088cc531</p></li>
+<li><p>Download Locations:
+<a class="reference external" href="https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/bitbake-7f7ae8cd58993a389adbd130b07ea5de8415d2f9.tar.bz2">https://downloads.yoctoproject.org/releases/yocto/yocto-6.1.1/bitbake-7f7ae8cd58993a389adbd130b07ea5de8415d2f9.tar.bz2</a>
+<a class="reference external" href="https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/bitbake-7f7ae8cd58993a389adbd130b07ea5de8415d2f9.tar.bz2">https://mirrors.edge.kernel.org/yocto/yocto/yocto-6.1.1/bitbake-7f7ae8cd58993a389adbd130b07ea5de8415d2f9.tar.bz2</a></p></li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+<footer>
+<hr/>
+<div role="contentinfo">
+<p> A Linux Foundation Collaborative Project.
+        <br/> All Rights Reserved. Linux Foundation® and Yocto Project® are registered trademarks of the Linux Foundation.
+        <br/>Linux® is a registered trademark of Linus Torvalds.
+        <br/>© Copyright 2010-2026, The Linux Foundation, CC-BY-SA-2.0-UK license
+        <br/>Last updated on Dec 12, 2026 from the <a href="https://git.yoctoproject.org/yocto-docs/">yocto-docs</a> git repository<span class="docs_meta_info_placeholder"></span>.
+    </p>
+</div>
+</footer>
+</div>
+</div>
+</section>
+</div>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script>
+</body>
+</html>
